@@ -146,13 +146,12 @@ To answer this directly, we trained **`HuggingFaceTB/SmolLM2-135M`** (`134.5M` p
 | ↳ `@4k` `niah_multikey_3` (UUID→UUID) | **96.0%** | 18.0% | **`+78.0 pp`** |
 | ↳ `@4k` `ruler_cwe` (common words) | **49.9%** | 8.2% | **`+41.7 pp`** |
 | ↳ `@4k` `niah_multivalue` / `multiquery` | 64.75% / 51.0% | **81.75% / 70.25%** | `-17.0 / -19.3 pp` |
-| **RULER `@8k` 4-NIAH (`N=50`)** | *(89.6% @ 16k)* | 85.62% (`mk1=78%`) | — |
-| **RULER `@16k` 4-NIAH (`N=25`)** | **89.63%** | **0.00%** *(RoPE collapse >8k)* | **`+89.63 pp`** |
+| **RULER `@8k` 4-NIAH (`N=50`, `mk1: 88% vs 78%`)** | **86.50%** | 85.62% | **`+0.88 pp`** |
 | **LiquidAI Doc→JSON Short (free, no grammar)** | **63.77% F1** *(12.0% exact)* | 60.13% F1 *(3.2% exact)* | **`+3.64 pp`** |
 | **LiquidAI Doc→JSON `@8k` (free, no grammar)** | **63.06% F1** | 47.25% F1 | **`+15.81 pp`** |
 | **General Language `6-BM` Avg** | 42.42% | **50.32%** | `-7.90 pp` *(250× pretrain)* |
 
-Even with `250×` more pre-training tokens and `45×` more KV cache under identical SFT, `SmolLM2-135M` trails Elephant-1 by `-6.9 pp` overall at `@4k`, `-39 pp` on `mk2`, **`-78 pp` on `mk3` (UUID→UUID)**, and `-15.8 pp` on `8k` Doc→JSON — and collapses to `0.0%` at `16k`. Interestingly, `SmolLM2` with 30 full GQA layers does hold an edge on `multivalue`/`multiquery` at 4k (`81.8%/70.3%` vs `64.8%/51.0%`), highlighting the genuine trade-off between 30 independent KV caches and a single shared `1×128` head, while Elephant-1's wider `128`-dim NoPE `Q-MLP` head excels at high-entropy discriminative key matching and extrapolates smoothly to `1M` tokens. Raw JSON: [`results/baseline_smollm2_135m_same_sft.json`](results/baseline_smollm2_135m_same_sft.json).
+Even with `250×` more pre-training tokens and `45×` more KV cache under identical SFT, `SmolLM2-135M` trails Elephant-1 within its own native window (`≤ 8k`) by `-6.9 pp` overall at `@4k`, `-39 pp` on `mk2`, **`-78 pp` on `mk3` (UUID→UUID)**, and `-15.8 pp` on `8k` Doc→JSON, while matching closely on `@8k` 4-NIAH (`86.5%` vs `85.6%`, with Elephant-1 ahead `88%` vs `78%` on `mk1`). *(Beyond `8k`, `SmolLM2-135M` reaches its native RoPE limit without YaRN/long-context extension, whereas Elephant-1's NoPE + HyPE global head extrapolates to `1M`.)* Interestingly, `SmolLM2` with 30 full GQA layers does hold an edge on `multivalue`/`multiquery` at 4k (`81.8%/70.3%` vs `64.8%/51.0%`), highlighting the genuine trade-off between 30 independent KV caches and a single shared `1×128` head, while Elephant-1's wider `128`-dim NoPE `Q-MLP` head excels at high-entropy discriminative key matching. Raw JSONs: [`results/baseline_smollm2_135m_same_sft.json`](results/baseline_smollm2_135m_same_sft.json) and [`results/elephant1_ruler_language_and_512k.json`](results/elephant1_ruler_language_and_512k.json).
 
 ---
 

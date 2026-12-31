@@ -115,6 +115,32 @@
       "_avg_niah8": 85.12,
       "_avg_non5": 24.59,
       "_avg_13": 61.84
+    },
+    "8k_4niah_n50": {
+      "seq_len": 8192,
+      "n": 50,
+      "beta": 0.0,
+      "niah_single_1": {
+        "acc": 100.0,
+        "n": 50,
+        "sec": 15.1
+      },
+      "niah_single_2": {
+        "acc": 100.0,
+        "n": 50,
+        "sec": 13.3
+      },
+      "niah_multikey_1": {
+        "acc": 88.0,
+        "n": 50,
+        "sec": 9.4
+      },
+      "niah_multivalue": {
+        "acc": 58.0,
+        "n": 50,
+        "sec": 8.7
+      },
+      "_avg_4niah": 86.5
     }
   },
   "doc_json_eval": {

@@ -73,14 +73,14 @@ All raw evaluation JSONs are committed in [`results/`](results/).
 |---|---:|---:|---:|---:|---:|---:|
 | `@4k` 8-NIAH / Non-NIAH(5) / 13-task | 86.8 / 26.8 / **63.75%** | 35.4 / 10.1 / 25.65% | 76.3 / 25.8 / 56.85% | 49.4 / 22.0 / 38.86% | 78.4 / 21.6 / 56.52% | 98.3 / 63.5 / **84.88%** |
 | ↳ `@4k` Multi-Key (`mk1 / mk2 / mk3`) | **94 / 90 / 96%** | 40 / 0 / 0% | 91 / 51 / 18% | 64 / 4 / 8% | 100 / 68 / 12% | 100 / 92 / 100% |
-| `@16k` 8-NIAH / Non-NIAH(5) / 13-task | 85.1 / 24.6 / **61.84%** | 32.4 / 5.4 / 21.99% | 0.0% *(>8k collapse)* | *(OOC >8k)* | 70.0 / 21.2 / 51.24% | 91.8 / 49.5 / **75.48%** |
-| ↳ `@16k` Multi-Key (`mk1 / mk2 / mk3`) | 97 / 79 / **88%** | 52 / 0 / 0% | 0 / 0 / 0% | *(OOC)* | 100 / 20 / 16% | 96 / 76 / 72% |
+| `@16k` 8-NIAH / Non-NIAH(5) / 13-task | 85.1 / 24.6 / **61.84%** | 32.4 / 5.4 / 21.99% | *(OOC >8k)* | *(OOC >8k)* | 70.0 / 21.2 / 51.24% | 91.8 / 49.5 / **75.48%** |
+| ↳ `@16k` Multi-Key (`mk1 / mk2 / mk3`) | 97 / 79 / **88%** | 52 / 0 / 0% | *(OOC >8k)* | *(OOC)* | 100 / 20 / 16% | 96 / 76 / 72% |
 | `@32k` 4-NIAH (`s1,s2,mk1,mv`) | 84.25% | — | *(OOC >8k)* | *(OOC)* | 62.92% | **92.50%** |
 | `@64k` 4-NIAH | 85.38% | — | *(OOC >8k)* | *(OOC)* | *(OOC >32k)* | **92.64%** |
 | `@128k` 4-NIAH | **86.62%** | — | *(OOC >8k)* | *(OOC)* | *(OOC >32k)* | 84.38% |
 | `@256k / @512k / @1M` 4-NIAH | **89.2 / 87.8 / 88.1%** | — | *(OOC >8k)* | *(OOC)* | *(OOC)* | *(>262k OOC)* |
 
-**Controlled Architecture-vs-SFT Test (`SmolLM2-135M + Same SFT`):** Applying Elephant-1's exact SFT recipe (same data, `Onset 6×` + `UL`, same steps + 30% replay) to `SmolLM2-135M` (`2T` pretrain tokens = `250×`, `22.5 GiB` KV = `45×`) improved its general `6-BM` slightly (`50.05% → 50.32%`), confirming clean convergence — yet Elephant-1 still beats it at `@4k` on full 13-task RULER (`63.75%` vs `56.85%`), `8-NIAH` (`86.84%` vs `76.25%`), `mk2` (`90%` vs `51%`), **`mk3` (`96%` vs `18%`)**, `Non-NIAH` (`26.81%` vs `25.82%`), and unconstrained `LiquidAI Doc→JSON` (`63.8%` vs `60.1%` short; **`63.1%` vs `47.3%` at 8k**), before `SmolLM2` collapses to `0.0%` at `16k`. Raw JSON: [`results/baseline_smollm2_135m_same_sft.json`](results/baseline_smollm2_135m_same_sft.json).
+**Controlled Architecture-vs-SFT Test (`SmolLM2-135M + Same SFT`):** Applying Elephant-1's exact SFT recipe (same data `≤ 8k`, `Onset 6×` + `UL`, same steps + 30% replay) to `SmolLM2-135M` (`2T` pretrain tokens = `250×`, `22.5 GiB` KV = `45×`) improved its general `6-BM` slightly (`50.05% → 50.32%`), confirming clean convergence — yet within SmolLM2's native window (`≤ 8k`), Elephant-1 still beats it on full 13-task RULER `@4k` (`63.75%` vs `56.85%`), `8-NIAH` (`86.84%` vs `76.25%`), `mk2` (`90%` vs `51%`), **`mk3` (`96%` vs `18%`)**, `Non-NIAH` (`26.81%` vs `25.82%`), `@8k` 4-NIAH (`86.5%` vs `85.6%`, `mk1: 88% vs 78%`), and unconstrained `LiquidAI Doc→JSON` (`63.8%` vs `60.1%` short; **`63.1%` vs `47.3%` at 8k**). Raw JSON: [`results/baseline_smollm2_135m_same_sft.json`](results/baseline_smollm2_135m_same_sft.json).
 
 *Notes: Elephant-1 and `SmolLM2-135M + Same SFT` were evaluated at `N=100`/task (`@4k`); other baselines and Elephant-1 Base at `N=25`/task (`N=20` at 512k/1M). All 64k–1M RULER runs use the same fixed `HyPE` setting (`β=0.30, base=16k`).*
 
