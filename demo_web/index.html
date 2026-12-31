@@ -347,7 +347,10 @@
   </main>
 
   <script type="module">
-    const MODEL_BASE_URL = 'https://huggingface.co/francozanardi/elephant-1-123m/resolve/main/onnx';
+    const MODEL_BASE_URL =
+      location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+        ? './onnx'
+        : 'https://huggingface.co/francozanardi/elephant-1-123m/resolve/main/onnx';
     const worker = new Worker('./worker.js', { type: 'module' });
 
     const $ = (id) => document.getElementById(id);
@@ -395,13 +398,11 @@
           'Extract structured information from the document below according to the JSON Schema. ' +
           'Return only a single valid JSON object matching the schema, using null or [] for missing fields.\n\n' +
           '<document>\n' +
-          'INCIDENT REPORT #INC-2026-4812\n' +
-          'Reported: 2026-11-18 | Severity: High | Owner: Elena Morales\n' +
-          'Service: Billing Webhook Worker (v3.14) | Region: eu-central-1\n' +
-          'Summary: Elevated 504 gateway timeouts following TLS certificate rotation. Mitigated in 19 minutes by rolling back proxy config.\n' +
+          'On November 18, 2026, engineer Elena Morales resolved a high-severity outage affecting the Billing Webhook Worker in eu-central-1. ' +
+          'The incident was mitigated in 19 minutes by rolling back the proxy TLS configuration.\n' +
           '</document>\n\n' +
           '<schema>\n' +
-          '{"type":"object","properties":{"incident_id":{"type":"string"},"reported_date":{"type":"string"},"severity":{"type":"string"},"owner":{"type":"string"},"service":{"type":"string"},"region":{"type":"string"},"mitigation_minutes":{"type":"integer"}},"required":["incident_id","reported_date","severity","owner","service","region","mitigation_minutes"]}\n' +
+          '{"type": "object", "properties": {"date": {"type": "string"}, "owner": {"type": "string"}, "severity": {"type": "string"}, "service": {"type": "string"}, "region": {"type": "string"}, "mitigation_minutes": {"type": "integer"}}, "required": ["date", "owner", "severity", "service", "region", "mitigation_minutes"]}\n' +
           '</schema>\n\n' +
           'JSON:\n',
       },
@@ -509,7 +510,7 @@
         runBtn.disabled = false;
         loadProgress.classList.add('hidden');
         const ep = m.backend === 'webgpu' ? 'WebGPU' : 'CPU (WASM)';
-        setStatus(m.fallbackReason ? `Ready · ${ep} (${m.fallbackReason})` : `Ready · ${ep}`);
+        setStatus(m.fallbackReason ? `Ready · ${ep} · ${m.fallbackReason}` : `Ready · ${ep}`);
       } else if (m.type === 'gen_start') {
         runMeta.textContent = `Prefilling ${m.promptTokens.toLocaleString()} tok…`;
       } else if (m.type === 'prefill_progress') {
