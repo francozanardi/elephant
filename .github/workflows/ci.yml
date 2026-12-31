@@ -1,0 +1,44 @@
+name: Elephant-1 Release & Weight Integrity CI
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "hf_model/**"
+      - "demo_1m.py"
+      - "requirements.txt"
+      - "scripts/verify_release.py"
+      - ".github/workflows/ci.yml"
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"  # Weekly Monday sanity check against latest transformers & HF Hub
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "ci-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install CPU PyTorch & Transformers
+        run: |
+          pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
+          pip install --no-cache-dir "transformers>=5.0.0" "safetensors>=0.4.3" huggingface_hub
+
+      - name: Verify HF weight hashes, code parity, and CPU demos
+        run: python scripts/verify_release.py
