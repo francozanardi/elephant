@@ -46,22 +46,19 @@ def build_niah_prompt(tok, target_tokens: int, needle_depth: float = 0.42, seed:
 
 def build_doc_json_prompt() -> str:
     doc = (
-        "INCIDENT REPORT #INC-2026-4812\n"
-        "Reported: 2026-11-18 | Severity: High | Owner: Elena Morales\n"
-        "Service: Billing Webhook Worker (v3.14) | Region: eu-central-1\n"
-        "Summary: Elevated 504 gateway timeouts following TLS certificate rotation. "
-        "Mitigated in 19 minutes by rolling back proxy config.\n"
+        "On November 18, 2026, engineer Elena Morales resolved a high-severity outage "
+        "affecting the Billing Webhook Worker in eu-central-1. "
+        "The incident was mitigated in 19 minutes by rolling back the proxy TLS configuration."
     )
     schema = (
-        '{"type":"object","properties":{'
-        '"incident_id":{"type":"string"},'
-        '"reported_date":{"type":"string"},'
-        '"severity":{"type":"string"},'
-        '"owner":{"type":"string"},'
-        '"service":{"type":"string"},'
-        '"region":{"type":"string"},'
-        '"mitigation_minutes":{"type":"integer"}'
-        '},"required":["incident_id","reported_date","severity","owner","service","region","mitigation_minutes"]}'
+        '{"type": "object", "properties": {'
+        '"date": {"type": "string"}, '
+        '"owner": {"type": "string"}, '
+        '"severity": {"type": "string"}, '
+        '"service": {"type": "string"}, '
+        '"region": {"type": "string"}, '
+        '"mitigation_minutes": {"type": "integer"}'
+        '}, "required": ["date", "owner", "severity", "service", "region", "mitigation_minutes"]}'
     )
     return (
         "Extract structured information from the document below according to the JSON Schema. "
@@ -85,7 +82,7 @@ def main():
     dtype = torch.bfloat16 if (args.device.startswith("cuda") and torch.cuda.is_bf16_supported()) else torch.float32
     print(f"🐘 Loading Elephant-1 from {args.model} on {args.device} ({dtype})...")
     t0 = time.perf_counter()
-    tok = AutoTokenizer.from_pretrained(args.model)
+    tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
     model = AutoModelForCausalLM.from_pretrained(args.model, dtype=dtype, trust_remote_code=True).to(args.device).eval()
     n_params = sum(p.numel() for p in model.parameters()) / 1e6
     print(f"   Loaded {n_params:.1f}M params in {time.perf_counter() - t0:.2f}s")
@@ -113,9 +110,10 @@ def main():
         if args.device.startswith("cuda")
         else "N/A (CPU)"
     )
+    dtype_label = "bf16" if dtype == torch.bfloat16 else "fp32"
     print("\n================ RESULTS ================")
     print(f"Prompt tokens      : {stats['prompt_tokens']:,}")
-    print(f"KV cache total     : {stats['kv_cache_mib']:.2f} MiB ({stats['kv_bytes_per_token']:.1f} bytes/token)")
+    print(f"KV cache total     : {stats['kv_cache_mib']:.2f} MiB ({stats['kv_bytes_per_token']:.1f} bytes/token in {dtype_label}; 512 B/tok in bf16)")
     print(f"Peak VRAM          : {peak_vram}")
     print(f"Prefill time       : {stats['prefill_sec']:.2f} s ({stats['prompt_tokens'] / max(1e-6, stats['prefill_sec']):,.0f} tok/s)")
     print(f"Decode speed       : {stats['decode_tok_s']:.1f} tok/s ({stats['generated_tokens']} tokens)")

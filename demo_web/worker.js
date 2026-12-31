@@ -15,7 +15,7 @@ import * as ort from 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/o
 ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/';
 ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, self.navigator?.hardwareConcurrency || 2) : 1;
 
-const CACHE_NAME = 'elephant1-onnx-v1';
+const CACHE_NAME = 'elephant1-onnx-v2';
 const CHUNK_BYTES = 8 * 1024 * 1024; // 8 MiB per HTTP Range request
 const MAX_CHUNK_RETRIES = 6;
 
@@ -369,7 +369,7 @@ async function runGeneration({ prompt, maxNewTokens, chunkSize }) {
         done: pastLen,
         total: totalPrompt,
         prefillTokPerSec: Math.round(pastLen / elapsed),
-        kvBytesBf16: pastLen * 512,
+        kvBytesFp32: pastLen * 1024,
       });
     }
 
@@ -390,7 +390,7 @@ async function runGeneration({ prompt, maxNewTokens, chunkSize }) {
         generatedTokens: genIds.length,
         decodeTokPerSec: +(genIds.length / decSec).toFixed(1),
         totalTokens: pastLen + 1,
-        kvBytesBf16: (pastLen + 1) * 512,
+        kvBytesFp32: (pastLen + 1) * 1024,
       });
 
       if (step + 1 >= maxNewTokens) break;
@@ -437,7 +437,7 @@ async function runGeneration({ prompt, maxNewTokens, chunkSize }) {
       prefillSec: +prefillSec.toFixed(2),
       prefillTokPerSec: Math.round(totalPrompt / Math.max(0.001, prefillSec)),
       decodeTokPerSec: genIds.length > 0 ? +(genIds.length / totalDecodeSec).toFixed(1) : 0,
-      kvBytesBf16: pastLen * 512,
+      kvBytesFp32: pastLen * 1024,
       backend: activeBackend,
     });
   } finally {

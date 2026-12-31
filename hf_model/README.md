@@ -15,15 +15,16 @@ tags:
 pipeline_tag: text-generation
 ---
 
-# 🐘 Elephant-1 (123.5M)
+# Elephant-1 (123.5M)
 
-**A 123.5M-parameter language model with a 1,048,576-token (1M) context window, 100% Single-NIAH (88.1% 4-NIAH), and 512 bytes of KV cache per token — trained from scratch on just 8B tokens.**
+A 123.5M-parameter hybrid language model where a single shared `1×128` global KV head (`512 bytes/token` in `bf16`) sustains retrieval up to 1,048,576 tokens on an 8B-token pre-training budget.
 
 - **Parameters:** `123.5M` total (`~85M` non-embedding, GPT-2 BPE vocab `50,257`)
-- **Pre-training budget:** `8.0B` tokens (`250×–4,500×` fewer tokens than `SmolLM2`, `LFM2.5`, and `Qwen3.5`)
-- **Growing KV cache:** **`512 bytes/token`** in `bf16` (**`513.1 MiB`** total measured at `1,048,576` tokens — **`24×–64×` smaller** than standard GQA/hybrid small models)
-- **Validated context window:** `1,048,576` tokens (**`100.0%`** `niah_single_1`, **`95.0%`** `niah_single_2`, **`95.0%`** `niah_multikey_1`, **`62.5%`** `niah_multivalue` → **`88.12%` 4-NIAH avg @ 1M**, `N=20`)
-- **Official NVIDIA RULER (`13/13`, `lm-eval 0.4.13`, `0%` RULER templates):** **`63.75%` @ 4k** / **`61.84%` @ 16k** (outperforming `SmolLM2-135M` by `+24.9 pp` and `LFM2.5-350M` by `+7.2 pp @ 4k` / `+10.6 pp @ 16k`)
+- **Pre-training budget:** `8.0B` tokens (+ `~150M` tokens synthetic KV/extraction SFT, `0%` RULER templates)
+- **Growing KV cache:** `512 bytes/token` in `bf16` (`513.1 MiB` total measured at 1,048,576 tokens on CUDA; `1,024 B/tok` in `fp32` on CPU/browser)
+- **Validated context window:** `1,048,576` tokens (`100.0%` `niah_single_1`, `95.0%` `niah_single_2`, `95.0%` `niah_multikey_1`, `62.5%` `niah_multivalue` → `88.12%` 4-NIAH avg at 1M, `N=20`)
+- **Official NVIDIA RULER (13 tasks, `lm-eval 0.4.13`):** `63.75%` @ 4k / `61.84%` @ 16k (`25.65%` / `21.99%` pre-SFT Base)
+- **Requirements:** `transformers>=5.0.0`, `torch>=2.5.0`, `safetensors`
 - **Code, Technical Report & Raw Benchmarks:** [github.com/francozanardi/elephant](https://github.com/francozanardi/elephant)
 - **Live Browser Demo (WebGPU + CPU fallback):** [francozanardi.github.io/elephant](https://francozanardi.github.io/elephant/)
 - **License:** Apache 2.0

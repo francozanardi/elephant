@@ -88,16 +88,39 @@ def _attn_with_lse(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, is_causal:
             return out, lse[:, :, :T_q].float()
         except RuntimeError:
             pass
-    # Pure PyTorch fallback (CPU / MPS)
+    # Pure PyTorch online-softmax fallback (CPU / MPS): tiles Q and K so memory stays O(q_blk * k_blk) (~12 MiB)
     scale = 1.0 / math.sqrt(D)
-    scores = torch.matmul(q_c.float(), k_exp.float().transpose(-2, -1)) * scale
-    if is_causal:
-        causal = torch.triu(torch.ones((T_q, T_k), dtype=torch.bool, device=q.device), diagonal=1)
-        scores = scores.masked_fill(causal, float("-inf"))
-    lse = torch.logsumexp(scores, dim=-1)
-    probs = torch.exp(scores - lse.unsqueeze(-1))
-    out = torch.matmul(probs, v_exp.float()).to(q.dtype)
-    return out, lse
+    q_blk = 256
+    k_blk = 2048
+    out_full = torch.empty((B, H, T_q, D), dtype=torch.float32, device=q.device)
+    lse_full = torch.empty((B, H, T_q), dtype=torch.float32, device=q.device)
+    qf = q_c.float()
+    kf = k_exp.float()
+    vf = v_exp.float()
+    for qs in range(0, T_q, q_blk):
+        qe = min(T_q, qs + q_blk)
+        q_chunk = qf[:, :, qs:qe, :]
+        m_i = torch.full((B, H, qe - qs), float("-inf"), dtype=torch.float32, device=q.device)
+        l_i = torch.zeros((B, H, qe - qs), dtype=torch.float32, device=q.device)
+        acc = torch.zeros((B, H, qe - qs, D), dtype=torch.float32, device=q.device)
+        k_limit = min(T_k, qe) if is_causal else T_k
+        for ks in range(0, k_limit, k_blk):
+            ke = min(k_limit, ks + k_blk)
+            scores = torch.matmul(q_chunk, kf[:, :, ks:ke, :].transpose(-2, -1)) * scale
+            if is_causal and ke > qs:
+                q_pos = torch.arange(qs, qe, device=q.device)[:, None]
+                k_pos = torch.arange(ks, ke, device=q.device)[None, :]
+                scores = scores.masked_fill(k_pos > q_pos, float("-inf"))
+            block_max = scores.max(dim=-1).values
+            m_new = torch.maximum(m_i, block_max)
+            alpha = torch.exp(m_i - m_new)
+            p = torch.exp(scores - m_new.unsqueeze(-1))
+            l_i = l_i * alpha + p.sum(dim=-1)
+            acc = acc * alpha.unsqueeze(-1) + torch.matmul(p, vf[:, :, ks:ke, :])
+            m_i = m_new
+        out_full[:, :, qs:qe, :] = acc / l_i.unsqueeze(-1)
+        lse_full[:, :, qs:qe] = m_i + torch.log(l_i)
+    return out_full.to(q.dtype), lse_full
 
 
 def _global_causal_chunked_sdpa(
@@ -453,7 +476,6 @@ class ElephantForCausalLM(PreTrainedModel, GenerationMixin):
         self.ln_f = RMSNorm(d, eps=config.rms_norm_eps)
         self.lm_head = nn.Linear(d, config.vocab_size, bias=False)
         self.post_init()
-        self.tie_weights()
 
     def get_input_embeddings(self):
         return self.wte
@@ -466,10 +488,6 @@ class ElephantForCausalLM(PreTrainedModel, GenerationMixin):
 
     def set_output_embeddings(self, new_embeddings):
         self.lm_head = new_embeddings
-
-    def tie_weights(self, **kwargs):
-        if self.config.tie_word_embeddings:
-            self.lm_head.weight = self.wte.weight
 
     def _resolve_hype(self, total_len: int, hype_beta: float | None, hype_base_len: int | None) -> tuple[float, int]:
         if hype_beta is not None:

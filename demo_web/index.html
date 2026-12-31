@@ -515,18 +515,18 @@
         runMeta.textContent = `Prefilling ${m.promptTokens.toLocaleString()} tok…`;
       } else if (m.type === 'prefill_progress') {
         prefillProgress.value = Math.round((100 * m.done) / m.total);
-        runMeta.textContent = `${m.done.toLocaleString()} / ${m.total.toLocaleString()} tok · ${fmtKv(m.kvBytesBf16)} · prefill ${m.prefillTokPerSec.toLocaleString()} tok/s`;
+        runMeta.textContent = `${m.done.toLocaleString()} / ${m.total.toLocaleString()} tok · ${fmtKv(m.kvBytesFp32)} (fp32) · prefill ${m.prefillTokPerSec.toLocaleString()} tok/s`;
       } else if (m.type === 'token') {
         outputBox.classList.remove('empty');
         outputBox.textContent = m.text;
-        runMeta.textContent = `${m.totalTokens.toLocaleString()} tok · ${fmtKv(m.kvBytesBf16)} · ${m.decodeTokPerSec} tok/s`;
+        runMeta.textContent = `${m.totalTokens.toLocaleString()} tok · ${fmtKv(m.kvBytesFp32)} (fp32) · ${m.decodeTokPerSec} tok/s`;
       } else if (m.type === 'gen_done') {
         runBtn.disabled = false;
         stopBtn.disabled = true;
         prefillProgress.classList.add('hidden');
         outputBox.classList.remove('empty');
         outputBox.textContent = m.text || '(empty)';
-        runMeta.textContent = `${m.promptTokens.toLocaleString()} tok · ${fmtKv(m.kvBytesBf16)} (512 B/tok) · prefill ${m.prefillTokPerSec.toLocaleString()} tok/s · decode ${m.decodeTokPerSec} tok/s`;
+        runMeta.textContent = `${m.promptTokens.toLocaleString()} tok · ${fmtKv(m.kvBytesFp32)} fp32 (512 B/tok in bf16) · prefill ${m.prefillTokPerSec.toLocaleString()} tok/s · decode ${m.decodeTokPerSec} tok/s`;
       } else if (m.type === 'error') {
         loadBtn.disabled = false;
         runBtn.disabled = !modelReady;
