@@ -1,0 +1,121 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "repo": "Qwen/Qwen3.5-0.8B",
+  "suites": {
+    "liquid_test_32k": {
+      "n": 30,
+      "oom": 0,
+      "mean_prompt_tok": 29630,
+      "strict": {
+        "valid_json_pct": 100.0,
+        "keys_exact_pct": 73.33,
+        "field_f1_pct": 55.02,
+        "exact_obj_pct": 13.33
+      },
+      "cleaned": {
+        "valid_json_pct": 100.0,
+        "keys_exact_pct": 73.33,
+        "field_f1_pct": 55.02,
+        "exact_obj_pct": 13.33
+      },
+      "sec": 389.0,
+      "samples": [
+        {
+          "idx": 0,
+          "n_tok": 31999,
+          "strict_valid": true,
+          "strict_f1": 0.0,
+          "clean_valid": true,
+          "clean_f1": 0.0,
+          "pred_head": "{\"productID\": \"TRF-45234X\", \"productName\": \"Compact Industrial Transformer\", \"specifications\": {\"dimension\": \"120x80x150 cm\", \"weight\": \"350 kg\", \"material\": \"Silicon Steel\"}, \"com"
+        },
+        {
+          "idx": 1,
+          "n_tok": 31594,
+          "strict_valid": true,
+          "strict_f1": 0.7273,
+          "clean_valid": true,
+          "clean_f1": 0.7273,
+          "pred_head": "{\"incident_id\": \"IT-2024-0514-017\", \"title\": \"VPN login failures for remote staff\", \"severity\": \"critical\", \"affected_system\": \"Evercrest VPN\", \"reported_by\": \"Nadia Jory\", \"assign"
+        }
+      ]
+    },
+    "liquid_test_64k": {
+      "n": 29,
+      "oom": 0,
+      "mean_prompt_tok": 58523,
+      "strict": {
+        "valid_json_pct": 93.1,
+        "keys_exact_pct": 44.83,
+        "field_f1_pct": 26.57,
+        "exact_obj_pct": 3.45
+      },
+      "cleaned": {
+        "valid_json_pct": 93.1,
+        "keys_exact_pct": 44.83,
+        "field_f1_pct": 26.57,
+        "exact_obj_pct": 3.45
+      },
+      "sec": 486.6,
+      "samples": [
+        {
+          "idx": 0,
+          "n_tok": 62264,
+          "strict_valid": true,
+          "strict_f1": 0.0,
+          "clean_valid": true,
+          "clean_f1": 0.0,
+          "pred_head": "{\"title\": \"Medical appointment reminder\", \"type\": \"object\", \"properties\": {\"patient_name\": \"Thandiwe Ndlovu\", \"provider_name\": \"Dr Lerato Mokoena\", \"clinic_name\": \"Ihluzo Diagnosti"
+        },
+        {
+          "idx": 1,
+          "n_tok": 60158,
+          "strict_valid": true,
+          "strict_f1": 0.7273,
+          "clean_valid": true,
+          "clean_f1": 0.7273,
+          "pred_head": "{\"incident_id\": \"IT-2024-0514-017\", \"title\": \"VPN login failures for remote staff\", \"severity\": \"critical\", \"affected_system\": \"Evercrest VPN\", \"reported_by\": \"Nadia Jory\", \"assign"
+        }
+      ]
+    },
+    "liquid_test_128k": {
+      "n": 20,
+      "oom": 0,
+      "mean_prompt_tok": 118347,
+      "strict": {
+        "valid_json_pct": 100.0,
+        "keys_exact_pct": 50.0,
+        "field_f1_pct": 24.85,
+        "exact_obj_pct": 0.0
+      },
+      "cleaned": {
+        "valid_json_pct": 100.0,
+        "keys_exact_pct": 50.0,
+        "field_f1_pct": 24.85,
+        "exact_obj_pct": 0.0
+      },
+      "sec": 494.3,
+      "samples": [
+        {
+          "idx": 0,
+          "n_tok": 116962,
+          "strict_valid": true,
+          "strict_f1": 0.0,
+          "clean_valid": true,
+          "clean_f1": 0.0,
+          "pred_head": "{\"inventoryId\": \"INV12345\", \"gasType\": \"Natural Gas\", \"currentVolume\": 250000}\n"
+        },
+        {
+          "idx": 1,
+          "n_tok": 113576,
+          "strict_valid": true,
+          "strict_f1": 0.0909,
+          "clean_valid": true,
+          "clean_f1": 0.0909,
+          "pred_head": "{\"incident_id\": \"IT-2023-001\", \"title\": \"Data Entry Error: Duplicate User Account\", \"severity\": \"high\", \"affected_system\": \"Database Server\", \"reported_by\": \"Sarah Jenkins\", \"assig"
+        }
+      ]
+    }
+  },
+  "total_min": 23.16
+}

@@ -1,0 +1,698 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "transformers_version": "5.27.1",
+  "dataset": "synth_doc_json_terra_full.jsonl (grounding==1.0, seed=2026, 0% seen by any model)",
+  "models": {
+    "v33_8b_v6d_free": {
+      "repo": "v33_8b_sft_v6d_mvmq.pt",
+      "params_m": 123.5,
+      "suites": {
+        "terra_short_200": {
+          "n": 200,
+          "valid_json_pct": 54.0,
+          "keys_exact_pct": 38.5,
+          "field_f1_pct": 23.57,
+          "exact_obj_pct": 0.0,
+          "mean_prompt_tok": 607,
+          "sec": 310.4,
+          "by_archetype": {
+            "diverse_unseen_nulls": {
+              "n": 50,
+              "valid_json_pct": 52.0,
+              "keys_exact_pct": 40.0,
+              "field_f1_pct": 22.04,
+              "exact_obj_pct": 0.0
+            },
+            "nested_defs_ref": {
+              "n": 50,
+              "valid_json_pct": 40.0,
+              "keys_exact_pct": 10.0,
+              "field_f1_pct": 11.97,
+              "exact_obj_pct": 0.0
+            },
+            "strict_typed_mixed": {
+              "n": 50,
+              "valid_json_pct": 40.0,
+              "keys_exact_pct": 24.0,
+              "field_f1_pct": 19.36,
+              "exact_obj_pct": 0.0
+            },
+            "arrays_and_tables": {
+              "n": 50,
+              "valid_json_pct": 84.0,
+              "keys_exact_pct": 80.0,
+              "field_f1_pct": 40.9,
+              "exact_obj_pct": 0.0
+            }
+          },
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 682,
+              "f1": 0.0,
+              "valid": false,
+              "pred_head": "{\"subject\": \"writing\", \"literary_format\": \"essay\", \"format_originator\": \"essayer\", \"origin_century\": \"16th century\", \"french_verb\": \"essayer\", \"verb_meaning\": \""
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 687,
+              "f1": 0.3333,
+              "valid": true,
+              "pred_head": "{\"subject\": \"The use of female genital mutilation (FGM)\", \"abbreviation\": \"FGM\", \"alternative_names\": [\"FGM\", \"female circumcision\"], \"definition\": \"FGM\", \"focu"
+            }
+          ]
+        },
+        "terra_long_8k": {
+          "n": 40,
+          "valid_json_pct": 52.5,
+          "keys_exact_pct": 30.0,
+          "field_f1_pct": 15.15,
+          "exact_obj_pct": 0.0,
+          "mean_prompt_tok": 7408,
+          "sec": 59.3,
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 7485,
+              "f1": 0.0,
+              "valid": false,
+              "pred_head": "{\"subject\": \"Writing\", \"literary_format\": \"essay\", \"format_originator\": \"documentation\", \"origin_century\": \"16th century\", \"french_verb\": \"French\", \"verb_meanin"
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 7486,
+              "f1": 0.1,
+              "valid": true,
+              "pred_head": "{\"subject\": \"FEMALE genital mutilation (FGM)\", \"abbreviation\": \"FGM\", \"alternative_names\": [\"FGM\"], \"definition\": \"Females are born with external female genital"
+            }
+          ]
+        },
+        "terra_long_32k": {
+          "n": 16,
+          "valid_json_pct": 62.5,
+          "keys_exact_pct": 50.0,
+          "field_f1_pct": 26.13,
+          "exact_obj_pct": 0.0,
+          "mean_prompt_tok": 31066,
+          "sec": 28.9,
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 31164,
+              "f1": 0.1212,
+              "valid": true,
+              "pred_head": "{\"subject\": \"writing\", \"literary_format\": \"essay\", \"format_originator\": \"French\", \"origin_century\": \"16th century\", \"french_verb\": \"French\", \"verb_meaning\": \"es"
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 31171,
+              "f1": 0.0625,
+              "valid": true,
+              "pred_head": "{\"subject\": \"Volunteer computing\", \"abbreviation\": \"VOICE\", \"alternative_names\": [\"volunteer computing\"], \"definition\": \"volunteer computing is a way to contrib"
+            }
+          ]
+        },
+        "terra_long_64k": {
+          "n": 12,
+          "valid_json_pct": 41.67,
+          "keys_exact_pct": 25.0,
+          "field_f1_pct": 21.91,
+          "exact_obj_pct": 0.0,
+          "mean_prompt_tok": 62528,
+          "sec": 25.6,
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 62631,
+              "f1": 0.0,
+              "valid": false,
+              "pred_head": "{\"subject\": \"technology livelihood education\", \"literary_format\": \"technology livelihood education\", \"format_originator\": \"technology livelihood education\", \"or"
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 62636,
+              "f1": 0.0,
+              "valid": false,
+              "pred_head": "{\"subject\": \"Data Structures\", \"abbreviation\": \"Proto-Afroasiatic\", \"alternative_names\": [\"Aroid\", \"Cushitic\", \"Berber\", \"Cushitic\", \"Egyptian\", \"Cushitic\", \"Be"
+            }
+          ]
+        }
+      }
+    },
+    "v33_8b_v6d_xgrammar": {
+      "repo": "v33_8b_sft_v6d_mvmq.pt",
+      "params_m": 123.5,
+      "suites": {
+        "terra_short_200": {
+          "n": 200,
+          "valid_json_pct": 83.5,
+          "keys_exact_pct": 83.5,
+          "field_f1_pct": 41.51,
+          "exact_obj_pct": 0.0,
+          "mean_prompt_tok": 607,
+          "sec": 312.8,
+          "schema_compiled_pct": 100.0,
+          "by_archetype": {
+            "diverse_unseen_nulls": {
+              "n": 50,
+              "valid_json_pct": 82.0,
+              "keys_exact_pct": 82.0,
+              "field_f1_pct": 40.72,
+              "exact_obj_pct": 0.0
+            },
+            "nested_defs_ref": {
+              "n": 50,
+              "valid_json_pct": 82.0,
+              "keys_exact_pct": 82.0,
+              "field_f1_pct": 32.71,
+              "exact_obj_pct": 0.0
+            },
+            "strict_typed_mixed": {
+              "n": 50,
+              "valid_json_pct": 74.0,
+              "keys_exact_pct": 74.0,
+              "field_f1_pct": 47.5,
+              "exact_obj_pct": 0.0
+            },
+            "arrays_and_tables": {
+              "n": 50,
+              "valid_json_pct": 96.0,
+              "keys_exact_pct": 96.0,
+              "field_f1_pct": 45.1,
+              "exact_obj_pct": 0.0
+            }
+          },
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 682,
+              "f1": 0.3571,
+              "valid": true,
+              "pred_head": "{\"subject\": \"writing\", \"literary_format\": \"essay\", \"format_originator\": \"essayer\", \"origin_century\": \"16th century\", \"french_verb\": \"essayer\", \"verb_meaning\": \""
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 687,
+              "f1": 0.3333,
+              "valid": true,
+              "pred_head": "{\"subject\": \"The use of female genital mutilation (FGM)\", \"abbreviation\": \"FGM\", \"alternative_names\": [\"FGM\", \"female circumcision\"], \"definition\": \"FGM\", \"focu"
+            }
+          ]
+        },
+        "terra_long_8k": {
+          "n": 40,
+          "valid_json_pct": 90.0,
+          "keys_exact_pct": 90.0,
+          "field_f1_pct": 35.03,
+          "exact_obj_pct": 0.0,
+          "mean_prompt_tok": 7408,
+          "sec": 55.2,
+          "schema_compiled_pct": 100.0,
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 7485,
+              "f1": 0.0,
+              "valid": false,
+              "pred_head": "{\"subject\": \"Writing\", \"literary_format\": \"essay\", \"format_originator\": \"documentation\", \"origin_century\": \"16th century\", \"french_verb\": \"French\", \"verb_meanin"
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 7486,
+              "f1": 0.3448,
+              "valid": true,
+              "pred_head": "{\"subject\": \"FEMALE genital mutilation (FGM)\", \"abbreviation\": \"FGM\", \"alternative_names\": [\"FGM\"], \"definition\": \"Females are born with external female genital"
+            }
+          ]
+        },
+        "terra_long_32k": {
+          "n": 16,
+          "valid_json_pct": 87.5,
+          "keys_exact_pct": 87.5,
+          "field_f1_pct": 39.99,
+          "exact_obj_pct": 0.0,
+          "mean_prompt_tok": 31066,
+          "sec": 23.3,
+          "schema_compiled_pct": 100.0,
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 31164,
+              "f1": 0.2857,
+              "valid": true,
+              "pred_head": "{\"subject\": \"writing\", \"literary_format\": \"essay\", \"format_originator\": \"French\", \"origin_century\": \"16th century\", \"french_verb\": \"French\", \"verb_meaning\": \"es"
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 31171,
+              "f1": 0.0625,
+              "valid": true,
+              "pred_head": "{\"subject\": \"Volunteer computing\", \"abbreviation\": \"VOICE\", \"alternative_names\": [\"volunteer computing\"], \"definition\": \"volunteer computing is a way to contrib"
+            }
+          ]
+        },
+        "terra_long_64k": {
+          "n": 12,
+          "valid_json_pct": 66.67,
+          "keys_exact_pct": 66.67,
+          "field_f1_pct": 33.69,
+          "exact_obj_pct": 0.0,
+          "mean_prompt_tok": 62528,
+          "sec": 25.8,
+          "schema_compiled_pct": 100.0,
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 62631,
+              "f1": 0.0,
+              "valid": false,
+              "pred_head": "{\"subject\": \"technology livelihood education\", \"literary_format\": \"technology livelihood education\", \"format_originator\": \"technology livelihood education\", \"or"
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 62636,
+              "f1": 0.0,
+              "valid": false,
+              "pred_head": "{\"subject\": \"Data Structures\", \"abbreviation\": \"Proto-Afroasiatic\", \"alternative_names\": [\"Aroid\", \"Cushitic\", \"Berber\", \"Cushitic\", \"Egyptian\", \"Cushitic\", \"Be"
+            }
+          ]
+        }
+      }
+    },
+    "lfm25_350m": {
+      "repo": "LiquidAI/LFM2.5-350M",
+      "params_m": 354.48,
+      "suites": {
+        "terra_short_200": {
+          "n": 200,
+          "oom": 0,
+          "mean_prompt_tok": 635,
+          "strict": {
+            "n": 200,
+            "valid_json_pct": 0.0,
+            "keys_exact_pct": 0.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "cleaned": {
+            "n": 200,
+            "valid_json_pct": 89.0,
+            "keys_exact_pct": 79.5,
+            "field_f1_pct": 60.2,
+            "exact_obj_pct": 5.5
+          },
+          "sec": 53.9,
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 688,
+              "strict_f1": 0.0,
+              "clean_f1": 0.4242,
+              "pred_head": "```json\n{\n  \"subject\": \"writing\",\n  \"literary_format\": \"essay\",\n  \"format_originator\": \"Ernest Hemingway\",\n  \"origin_century\": \"16th\",\n  \"french_verb\": \"essayer"
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 716,
+              "strict_f1": 0.0,
+              "clean_f1": 0.6875,
+              "pred_head": "```json\n{\n  \"subject\": \"FEMALE GENITAL MUTILATION (FGM)\",\n  \"abbreviation\": \"FGM\",\n  \"alternative_names\": [\"female genital cutting\", \"female circumcision\"],\n  \""
+            }
+          ],
+          "by_archetype_cleaned": {
+            "diverse_unseen_nulls": {
+              "n": 50,
+              "valid_json_pct": 84.0,
+              "keys_exact_pct": 84.0,
+              "field_f1_pct": 59.35,
+              "exact_obj_pct": 0.0
+            },
+            "nested_defs_ref": {
+              "n": 50,
+              "valid_json_pct": 90.0,
+              "keys_exact_pct": 60.0,
+              "field_f1_pct": 49.7,
+              "exact_obj_pct": 8.0
+            },
+            "strict_typed_mixed": {
+              "n": 50,
+              "valid_json_pct": 90.0,
+              "keys_exact_pct": 84.0,
+              "field_f1_pct": 70.59,
+              "exact_obj_pct": 12.0
+            },
+            "arrays_and_tables": {
+              "n": 50,
+              "valid_json_pct": 92.0,
+              "keys_exact_pct": 90.0,
+              "field_f1_pct": 61.17,
+              "exact_obj_pct": 2.0
+            }
+          },
+          "by_archetype_strict": {
+            "diverse_unseen_nulls": {
+              "n": 50,
+              "valid_json_pct": 0.0,
+              "keys_exact_pct": 0.0,
+              "field_f1_pct": 0.0,
+              "exact_obj_pct": 0.0
+            },
+            "nested_defs_ref": {
+              "n": 50,
+              "valid_json_pct": 0.0,
+              "keys_exact_pct": 0.0,
+              "field_f1_pct": 0.0,
+              "exact_obj_pct": 0.0
+            },
+            "strict_typed_mixed": {
+              "n": 50,
+              "valid_json_pct": 0.0,
+              "keys_exact_pct": 0.0,
+              "field_f1_pct": 0.0,
+              "exact_obj_pct": 0.0
+            },
+            "arrays_and_tables": {
+              "n": 50,
+              "valid_json_pct": 0.0,
+              "keys_exact_pct": 0.0,
+              "field_f1_pct": 0.0,
+              "exact_obj_pct": 0.0
+            }
+          }
+        },
+        "terra_long_8k": {
+          "n": 40,
+          "oom": 0,
+          "mean_prompt_tok": 7227,
+          "strict": {
+            "n": 40,
+            "valid_json_pct": 17.5,
+            "keys_exact_pct": 0.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "cleaned": {
+            "n": 40,
+            "valid_json_pct": 60.0,
+            "keys_exact_pct": 32.5,
+            "field_f1_pct": 15.02,
+            "exact_obj_pct": 0.0
+          },
+          "sec": 39.9,
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 5667,
+              "strict_f1": 0.0,
+              "clean_f1": 0.303,
+              "pred_head": "```json\n{\n  \"subject\": \"The membership flag\",\n  \"literary_format\": \"string\",\n  \"format_originator\": \"string\",\n  \"origin_century\": \"16th century\",\n  \"french_verb"
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 7592,
+              "strict_f1": 0.0,
+              "clean_f1": 0.0606,
+              "pred_head": "```json\n{\n  \"subject\": \"postmodernism\",\n  \"abbreviation\": \"post\",\n  \"alternative_names\": [\n    \"feminist\",\n    \"socialism\"\n  ],\n  \"definition\": \"a philosophy ba"
+            }
+          ]
+        },
+        "terra_long_32k": {
+          "n": 16,
+          "oom": 0,
+          "mean_prompt_tok": 29268,
+          "strict": {
+            "n": 16,
+            "valid_json_pct": 62.5,
+            "keys_exact_pct": 25.0,
+            "field_f1_pct": 3.29,
+            "exact_obj_pct": 0.0
+          },
+          "cleaned": {
+            "n": 16,
+            "valid_json_pct": 87.5,
+            "keys_exact_pct": 31.25,
+            "field_f1_pct": 3.73,
+            "exact_obj_pct": 0.0
+          },
+          "sec": 27.8,
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 31014,
+              "strict_f1": 0.0,
+              "clean_f1": 0.0,
+              "pred_head": "{\"subject\": \"BankAccount\", \"literary_format\": \"string\", \"format_originator\": \"Academy\", \"origin_century\": \"1929\", \"french_verb\": \"a\", \"verb_meaning\": \"to create"
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 31450,
+              "strict_f1": 0.0,
+              "clean_f1": 0.0,
+              "pred_head": "{\"subject\": \"digestive system\", \"abbreviation\": \"digestive\", \"alternative_names\": [\"the body's fuel source\", \"food is the body's fuel\"], \"definition\": \"the body"
+            }
+          ]
+        }
+      }
+    },
+    "qwen35_0.8b": {
+      "repo": "Qwen/Qwen3.5-0.8B",
+      "params_m": 852.99,
+      "suites": {
+        "terra_short_200": {
+          "n": 200,
+          "oom": 0,
+          "mean_prompt_tok": 604,
+          "strict": {
+            "n": 200,
+            "valid_json_pct": 92.5,
+            "keys_exact_pct": 91.0,
+            "field_f1_pct": 72.09,
+            "exact_obj_pct": 14.0
+          },
+          "cleaned": {
+            "n": 200,
+            "valid_json_pct": 92.5,
+            "keys_exact_pct": 91.0,
+            "field_f1_pct": 72.09,
+            "exact_obj_pct": 14.0
+          },
+          "sec": 165.2,
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 664,
+              "strict_f1": 0.3636,
+              "clean_f1": 0.3636,
+              "pred_head": "{\n  \"subject\": \"Writing an essay\",\n  \"literary_format\": \"essay\",\n  \"format_originator\": \"Michel de Montaigne\",\n  \"origin_century\": \"16th century\",\n  \"french_ver"
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 670,
+              "strict_f1": 0.5455,
+              "clean_f1": 0.5455,
+              "pred_head": "{\n  \"subject\": \"Female genital mutilation (FGM)\",\n  \"abbreviation\": \"FGM\",\n  \"alternative_names\": [\n    \"female genital cutting\",\n    \"female circumcision\"\n  ],"
+            }
+          ],
+          "by_archetype_cleaned": {
+            "diverse_unseen_nulls": {
+              "n": 50,
+              "valid_json_pct": 92.0,
+              "keys_exact_pct": 92.0,
+              "field_f1_pct": 68.44,
+              "exact_obj_pct": 12.0
+            },
+            "nested_defs_ref": {
+              "n": 50,
+              "valid_json_pct": 90.0,
+              "keys_exact_pct": 84.0,
+              "field_f1_pct": 66.57,
+              "exact_obj_pct": 4.0
+            },
+            "strict_typed_mixed": {
+              "n": 50,
+              "valid_json_pct": 96.0,
+              "keys_exact_pct": 96.0,
+              "field_f1_pct": 81.36,
+              "exact_obj_pct": 20.0
+            },
+            "arrays_and_tables": {
+              "n": 50,
+              "valid_json_pct": 92.0,
+              "keys_exact_pct": 92.0,
+              "field_f1_pct": 71.99,
+              "exact_obj_pct": 20.0
+            }
+          },
+          "by_archetype_strict": {
+            "diverse_unseen_nulls": {
+              "n": 50,
+              "valid_json_pct": 92.0,
+              "keys_exact_pct": 92.0,
+              "field_f1_pct": 68.44,
+              "exact_obj_pct": 12.0
+            },
+            "nested_defs_ref": {
+              "n": 50,
+              "valid_json_pct": 90.0,
+              "keys_exact_pct": 84.0,
+              "field_f1_pct": 66.57,
+              "exact_obj_pct": 4.0
+            },
+            "strict_typed_mixed": {
+              "n": 50,
+              "valid_json_pct": 96.0,
+              "keys_exact_pct": 96.0,
+              "field_f1_pct": 81.36,
+              "exact_obj_pct": 20.0
+            },
+            "arrays_and_tables": {
+              "n": 50,
+              "valid_json_pct": 92.0,
+              "keys_exact_pct": 92.0,
+              "field_f1_pct": 71.99,
+              "exact_obj_pct": 20.0
+            }
+          }
+        },
+        "terra_long_8k": {
+          "n": 40,
+          "oom": 0,
+          "mean_prompt_tok": 7165,
+          "strict": {
+            "n": 40,
+            "valid_json_pct": 85.0,
+            "keys_exact_pct": 77.5,
+            "field_f1_pct": 48.57,
+            "exact_obj_pct": 5.0
+          },
+          "cleaned": {
+            "n": 40,
+            "valid_json_pct": 85.0,
+            "keys_exact_pct": 77.5,
+            "field_f1_pct": 48.57,
+            "exact_obj_pct": 5.0
+          },
+          "sec": 97.8,
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 5130,
+              "strict_f1": 0.0,
+              "clean_f1": 0.0,
+              "pred_head": "{\n  \"subject\": \"Writing an Essay\",\n  \"literary_format\": \"essay\",\n  \"format_originator\": \"Michel de Montaigne\",\n  \"origin_century\": \"16th century\",\n  \"french_ver"
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 7468,
+              "strict_f1": 0.5806,
+              "clean_f1": 0.5806,
+              "pred_head": "{\n  \"subject\": \"Female genital mutilation (FGM)\",\n  \"abbreviation\": \"FGM\",\n  \"alternative_names\": [\n    \"female genital cutting\",\n    \"female circumcision\"\n  ],"
+            }
+          ]
+        },
+        "terra_long_32k": {
+          "n": 16,
+          "oom": 0,
+          "mean_prompt_tok": 29191,
+          "strict": {
+            "n": 16,
+            "valid_json_pct": 81.25,
+            "keys_exact_pct": 50.0,
+            "field_f1_pct": 39.47,
+            "exact_obj_pct": 12.5
+          },
+          "cleaned": {
+            "n": 16,
+            "valid_json_pct": 81.25,
+            "keys_exact_pct": 50.0,
+            "field_f1_pct": 39.47,
+            "exact_obj_pct": 12.5
+          },
+          "sec": 100.0,
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 31090,
+              "strict_f1": 0.0,
+              "clean_f1": 0.0,
+              "pred_head": "{\"subject\": \"Electrical Equipment\", \"literary_format\": \"fiction\", \"format_originator\": \"fiction\", \"origin_century\": \"19th\", \"french_verb\": \"utiliser\", \"verb_mea"
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 31483,
+              "strict_f1": 0.0,
+              "clean_f1": 0.0,
+              "pred_head": "{\n  \"subject\": \"FEMALE GENITAL MUTILATION (FGM)\", \"abbreviation\": \"FGM\", \"alternative_names\": [\"Female genital cutting\", \"Female circumcision\", \"Female genital "
+            }
+          ]
+        },
+        "terra_long_64k": {
+          "n": 12,
+          "oom": 0,
+          "mean_prompt_tok": 56903,
+          "strict": {
+            "n": 12,
+            "valid_json_pct": 75.0,
+            "keys_exact_pct": 50.0,
+            "field_f1_pct": 32.09,
+            "exact_obj_pct": 8.33
+          },
+          "cleaned": {
+            "n": 12,
+            "valid_json_pct": 75.0,
+            "keys_exact_pct": 50.0,
+            "field_f1_pct": 32.09,
+            "exact_obj_pct": 8.33
+          },
+          "sec": 112.0,
+          "samples": [
+            {
+              "idx": 0,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 61355,
+              "strict_f1": 0.0,
+              "clean_f1": 0.0,
+              "pred_head": "{\"subject\": \"Cognitive Rehabilitation\", \"literary_format\": \"essay\", \"format_originator\": \"Cognitive Rehabilitation\", \"origin_century\": \"1950s-1960s\", \"french_ve"
+            },
+            {
+              "idx": 1,
+              "arch": "diverse_unseen_nulls",
+              "n_tok": 60047,
+              "strict_f1": 0.0,
+              "clean_f1": 0.0,
+              "pred_head": "{\"siteName\": \"Eagle Mountain Mine\", \"coordinates\": {\"latitude\": 36.7783, \"longitude\": -119.4179}, \"operationalStatus\": \"operational\"}\n"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "total_min": 24.79
+}

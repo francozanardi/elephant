@@ -1,0 +1,1279 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "checkpoint": "v33_8b_sft_v6d_mvmq.pt",
+  "ruler_official": {
+    "4k": {
+      "niah_multivalue": {
+        "acc": 64.75,
+        "sec": 18.3
+      },
+      "niah_multiquery": {
+        "acc": 51.0,
+        "sec": 17.6
+      },
+      "ruler_fwe": {
+        "acc": 38.67,
+        "sec": 13.1
+      },
+      "niah_single_3": {
+        "acc": 99.0,
+        "sec": 14.0
+      },
+      "niah_multikey_2": {
+        "acc": 90.0,
+        "sec": 5.7
+      },
+      "niah_multikey_3": {
+        "acc": 96.0,
+        "sec": 7.0
+      },
+      "niah_single_1": {
+        "acc": 100.0,
+        "sec": 14.6
+      },
+      "niah_single_2": {
+        "acc": 100.0,
+        "sec": 14.5
+      },
+      "niah_multikey_1": {
+        "acc": 94.0,
+        "sec": 10.4
+      },
+      "ruler_vt": {
+        "acc": 2.4,
+        "sec": 9.9
+      },
+      "ruler_cwe": {
+        "acc": 49.9,
+        "sec": 25.9
+      },
+      "ruler_qa_squad": {
+        "acc": 21.08,
+        "sec": 7.5
+      },
+      "ruler_qa_hotpot": {
+        "acc": 22.0,
+        "sec": 20.3
+      },
+      "_avg_niah8": 86.84,
+      "_avg_non5": 26.81,
+      "_avg_13": 63.75
+    },
+    "16k": {
+      "niah_multivalue": {
+        "acc": 61.5,
+        "sec": 27.9
+      },
+      "niah_multiquery": {
+        "acc": 55.5,
+        "sec": 43.2
+      },
+      "ruler_fwe": {
+        "acc": 72.33,
+        "sec": 33.3
+      },
+      "niah_single_3": {
+        "acc": 100.0,
+        "sec": 34.5
+      },
+      "niah_multikey_2": {
+        "acc": 79.0,
+        "sec": 20.8
+      },
+      "niah_multikey_3": {
+        "acc": 88.0,
+        "sec": 20.9
+      },
+      "niah_single_1": {
+        "acc": 100.0,
+        "sec": 19.3
+      },
+      "niah_single_2": {
+        "acc": 100.0,
+        "sec": 37.6
+      },
+      "niah_multikey_1": {
+        "acc": 97.0,
+        "sec": 34.5
+      },
+      "ruler_vt": {
+        "acc": 3.0,
+        "sec": 25.2
+      },
+      "ruler_cwe": {
+        "acc": 14.3,
+        "sec": 44.6
+      },
+      "ruler_qa_squad": {
+        "acc": 14.33,
+        "sec": 26.7
+      },
+      "ruler_qa_hotpot": {
+        "acc": 19.0,
+        "sec": 44.2
+      },
+      "_avg_niah8": 85.12,
+      "_avg_non5": 24.59,
+      "_avg_13": 61.84
+    }
+  },
+  "doc_json_eval": {
+    "liquid_test_en": {
+      "n": 150,
+      "valid_json_pct": 90.67,
+      "keys_exact_pct": 90.67,
+      "field_f1_pct": 63.77,
+      "exact_obj_pct": 12.0,
+      "sec": 24.8
+    },
+    "liquid_test_8k": {
+      "n": 50,
+      "valid_json_pct": 90.0,
+      "keys_exact_pct": 88.0,
+      "field_f1_pct": 63.05,
+      "exact_obj_pct": 8.0,
+      "sec": 24.7
+    },
+    "liquid_unseen_en": {
+      "n": 149,
+      "valid_json_pct": 87.92,
+      "keys_exact_pct": 79.87,
+      "field_f1_pct": 50.42,
+      "exact_obj_pct": 2.01,
+      "sec": 27.8
+    },
+    "json_mode_eval_zeroshot": {
+      "n": 100,
+      "valid_json_pct": 83.0,
+      "keys_exact_pct": 69.0,
+      "field_f1_pct": 61.84,
+      "exact_obj_pct": 26.0,
+      "sec": 24.6
+    },
+    "paraloq_zeroshot": {
+      "n": 150,
+      "valid_json_pct": 42.67,
+      "keys_exact_pct": 11.33,
+      "field_f1_pct": 14.73,
+      "exact_obj_pct": 0.67,
+      "sec": 51.7
+    }
+  },
+  "capabilities": {
+    "lambada_openai": {
+      "sample_len": 5153.0,
+      "perplexity,none": 68.21492,
+      "perplexity_stderr,none": 2.87913,
+      "acc,none": 0.28236,
+      "acc_stderr,none": 0.00627
+    },
+    "arc_easy": {
+      "sample_len": 2376.0,
+      "acc,none": 0.5404,
+      "acc_stderr,none": 0.01023,
+      "acc_norm,none": 0.50589,
+      "acc_norm_stderr,none": 0.01026
+    },
+    "arc_challenge": {
+      "sample_len": 1172.0,
+      "acc,none": 0.22782,
+      "acc_stderr,none": 0.01226,
+      "acc_norm,none": 0.25512,
+      "acc_norm_stderr,none": 0.01274
+    },
+    "piqa": {
+      "sample_len": 1838.0,
+      "acc,none": 0.62731,
+      "acc_stderr,none": 0.01128,
+      "acc_norm,none": 0.62187,
+      "acc_norm_stderr,none": 0.01131
+    },
+    "hellaswag": {
+      "sample_len": 10042.0,
+      "acc,none": 0.29596,
+      "acc_stderr,none": 0.00456,
+      "acc_norm,none": 0.31816,
+      "acc_norm_stderr,none": 0.00465
+    },
+    "winogrande": {
+      "sample_len": 1267.0,
+      "acc,none": 0.52723,
+      "acc_stderr,none": 0.01403
+    },
+    "wikitext": {
+      "sample_len": 62.0,
+      "word_perplexity,none": 35.60958,
+      "byte_perplexity,none": 1.95052,
+      "bits_per_byte,none": 0.96386
+    },
+    "avg_6bm_std": 42.42,
+    "sec": 142.4
+  },
+  "extrap": {
+    "32k_b0.00": {
+      "s1": {
+        "acc": 96.0,
+        "n": 50,
+        "beta": 0.0,
+        "base_len": 65536,
+        "eos_stop_pct": 96.0,
+        "mean_gen_toks": 9.9,
+        "sec": 10.1,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825.",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "4744854"
+            ],
+            "gen": ": 4744854.",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "2458591"
+            ],
+            "gen": ": 2458591.",
+            "s": 1.0
+          }
+        ]
+      },
+      "s2": {
+        "acc": 94.0,
+        "n": 50,
+        "beta": 0.0,
+        "base_len": 65536,
+        "eos_stop_pct": 90.0,
+        "mean_gen_toks": 17.2,
+        "sec": 14.2,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": "2867825. How does this relate to the question of whether a language is too succi",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "4744854"
+            ],
+            "gen": ": 4744854.",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "2458591"
+            ],
+            "gen": "2458591.",
+            "s": 1.0
+          }
+        ]
+      },
+      "mk1": {
+        "acc": 90.0,
+        "n": 50,
+        "beta": 0.0,
+        "base_len": 65536,
+        "eos_stop_pct": 92.0,
+        "mean_gen_toks": 14.8,
+        "sec": 12.8,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825.",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "1445199"
+            ],
+            "gen": ": 2571945.",
+            "s": 0.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "8707870"
+            ],
+            "gen": ": 8707870.",
+            "s": 1.0
+          }
+        ]
+      },
+      "mv": {
+        "acc": 57.0,
+        "n": 50,
+        "beta": 0.0,
+        "base_len": 65536,
+        "eos_stop_pct": 96.0,
+        "mean_gen_toks": 21.9,
+        "sec": 16.8,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825",
+              "1419610",
+              "5614226",
+              "5108603"
+            ],
+            "gen": ": 5614226, 5614226, 5614226.",
+            "s": 0.25
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "8078673",
+              "1533224",
+              "1499914",
+              "2571945"
+            ],
+            "gen": ":: 2571945, 8078673, 2571945, 1533224.",
+            "s": 0.75
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "4335942",
+              "8038374",
+              "4698379",
+              "8536477"
+            ],
+            "gen": ": 4698379, 8536477, 8536477, 8536477.",
+            "s": 0.5
+          }
+        ]
+      },
+      "avg": 84.25
+    },
+    "64k_hype0.30_b16k": {
+      "s1": {
+        "acc": 94.0,
+        "n": 50,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 94.0,
+        "mean_gen_toks": 12.3,
+        "sec": 16.2,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825.",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "4744854"
+            ],
+            "gen": ": 4744854.",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "2458591"
+            ],
+            "gen": ": 2458591.",
+            "s": 1.0
+          }
+        ]
+      },
+      "s2": {
+        "acc": 94.0,
+        "n": 50,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 84.0,
+        "mean_gen_toks": 24.7,
+        "sec": 24.5,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": "2867825.",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "4744854"
+            ],
+            "gen": ": 4744854.",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "2458591"
+            ],
+            "gen": ": 2458591.",
+            "s": 1.0
+          }
+        ]
+      },
+      "mk1": {
+        "acc": 94.0,
+        "n": 50,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 92.0,
+        "mean_gen_toks": 14.9,
+        "sec": 18.3,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825.",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "1445199"
+            ],
+            "gen": ": 2571945. July 2007 I have too much stuff. Most people in America do. But I'm n",
+            "s": 0.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "3678638"
+            ],
+            "gen": ": 3678638.",
+            "s": 1.0
+          }
+        ]
+      },
+      "mv": {
+        "acc": 59.5,
+        "n": 50,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 94.0,
+        "mean_gen_toks": 21.9,
+        "sec": 21.2,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825",
+              "1419610",
+              "5614226",
+              "5108603"
+            ],
+            "gen": ": 5614226, 2867825, 5108603, 5614226.",
+            "s": 0.75
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "8078673",
+              "1533224",
+              "1499914",
+              "2571945"
+            ],
+            "gen": ": 8078673, 1533224, 8078673.",
+            "s": 0.5
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "4335942",
+              "8038374",
+              "4698379",
+              "8536477"
+            ],
+            "gen": ": 4698379, 4335942, 8536477, 4335942.",
+            "s": 0.75
+          }
+        ]
+      },
+      "avg": 85.38
+    },
+    "128k_hype0.30_b64k": {
+      "s1": {
+        "acc": 92.0,
+        "n": 50,
+        "beta": 0.3,
+        "base_len": 65536,
+        "eos_stop_pct": 92.0,
+        "mean_gen_toks": 14.8,
+        "sec": 31.1,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825.",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "4744854"
+            ],
+            "gen": ": 4744854.",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "2458591"
+            ],
+            "gen": ": 2458591.",
+            "s": 1.0
+          }
+        ]
+      },
+      "s2": {
+        "acc": 100.0,
+        "n": 50,
+        "beta": 0.3,
+        "base_len": 65536,
+        "eos_stop_pct": 62.0,
+        "mean_gen_toks": 51.7,
+        "sec": 53.3,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": "2867825. I don't know if it's a real number, but it's a very strong one. It's a ",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "4744854"
+            ],
+            "gen": ": 4744854. I'm not sure if this is a good thing or not, but it's a good sign. It",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "2458591"
+            ],
+            "gen": ": 2458591.",
+            "s": 1.0
+          }
+        ]
+      },
+      "mk1": {
+        "acc": 98.0,
+        "n": 50,
+        "beta": 0.3,
+        "base_len": 65536,
+        "eos_stop_pct": 46.0,
+        "mean_gen_toks": 71.6,
+        "sec": 64.2,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825. I think it's a bit strange that people are saying that this is a very",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "1445199"
+            ],
+            "gen": ": 1445199.",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "3678638"
+            ],
+            "gen": ": 3678638. It is a very important number, and it is a very important one. It is ",
+            "s": 1.0
+          }
+        ]
+      },
+      "mv": {
+        "acc": 60.0,
+        "n": 50,
+        "beta": 0.3,
+        "base_len": 65536,
+        "eos_stop_pct": 88.0,
+        "mean_gen_toks": 29.9,
+        "sec": 39.8,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825",
+              "1419610",
+              "5614226",
+              "5108603"
+            ],
+            "gen": ": 5614226, 5614226, 5614226, 5614226.",
+            "s": 0.25
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "8078673",
+              "1533224",
+              "1499914",
+              "2571945"
+            ],
+            "gen": ": 2571945, 8078673, 1533224.",
+            "s": 0.75
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "4335942",
+              "8038374",
+              "4698379",
+              "8536477"
+            ],
+            "gen": ": 4698379, 8038374, 4335942, 5343042, 8536477.",
+            "s": 1.0
+          }
+        ]
+      },
+      "avg": 87.5
+    },
+    "256k_hype0.30_b64k": {
+      "s1": {
+        "acc": 96.67,
+        "n": 30,
+        "beta": 0.3,
+        "base_len": 65536,
+        "eos_stop_pct": 96.7,
+        "mean_gen_toks": 9.0,
+        "sec": 43.6,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825.",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "4744854"
+            ],
+            "gen": ": 4744854.",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "2458591"
+            ],
+            "gen": ": 2458591.",
+            "s": 1.0
+          }
+        ]
+      },
+      "s2": {
+        "acc": 96.67,
+        "n": 30,
+        "beta": 0.3,
+        "base_len": 65536,
+        "eos_stop_pct": 66.7,
+        "mean_gen_toks": 46.1,
+        "sec": 56.6,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": "2867825. It is a very powerful motivator, and it's a very powerful motivator for",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "4744854"
+            ],
+            "gen": "4744854.",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "2458591"
+            ],
+            "gen": ": 2458591. **Notes** [1] I'm not sure what the actual number is, but it's a big ",
+            "s": 1.0
+          }
+        ]
+      },
+      "mk1": {
+        "acc": 100.0,
+        "n": 30,
+        "beta": 0.3,
+        "base_len": 65536,
+        "eos_stop_pct": 50.0,
+        "mean_gen_toks": 66.6,
+        "sec": 63.7,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825. I think it's a bit strange. It's not just that there's a lot of stuff",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "1445199"
+            ],
+            "gen": ": 1445199.",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "3678638"
+            ],
+            "gen": ": 3678638.",
+            "s": 1.0
+          }
+        ]
+      },
+      "mv": {
+        "acc": 63.33,
+        "n": 30,
+        "beta": 0.3,
+        "base_len": 65536,
+        "eos_stop_pct": 90.0,
+        "mean_gen_toks": 31.3,
+        "sec": 51.4,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825",
+              "1419610",
+              "5614226",
+              "5108603"
+            ],
+            "gen": ": 5614226, 5614226, 7c5, 5614226, 1688221954, 5614226.",
+            "s": 0.25
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "8078673",
+              "1533224",
+              "1499914",
+              "2571945"
+            ],
+            "gen": ": 2571945, 2571945, 8078673, 2571945, 1499914.",
+            "s": 0.75
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "4335942",
+              "8038374",
+              "4698379",
+              "8536477"
+            ],
+            "gen": ": 4698379, 8536477, 8536477, 506671.",
+            "s": 0.5
+          }
+        ]
+      },
+      "avg": 89.17
+    },
+    "512k_hype0.30_b16k": {
+      "s1": {
+        "acc": 100.0,
+        "n": 20,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 100.0,
+        "mean_gen_toks": 5.0,
+        "sec": 91.9,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825.",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "4744854"
+            ],
+            "gen": "4744854.",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "2458591"
+            ],
+            "gen": ": 2458591.",
+            "s": 1.0
+          }
+        ]
+      },
+      "s2": {
+        "acc": 95.0,
+        "n": 20,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 55.0,
+        "mean_gen_toks": 60.4,
+        "sec": 105.3,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825.",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "4744854"
+            ],
+            "gen": ": 4744854. It was as if I'd told him how much money it would take to do it, and ",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "2458591"
+            ],
+            "gen": ": 2458591.",
+            "s": 1.0
+          }
+        ]
+      },
+      "mk1": {
+        "acc": 95.0,
+        "n": 20,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 35.0,
+        "mean_gen_toks": 85.2,
+        "sec": 110.6,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825. A company is defined by the schlep.html. So perhaps we should be aski",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "1445199"
+            ],
+            "gen": ": 2571945. My guess is the most important thing to you and your friends is: > > ",
+            "s": 0.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "3678638"
+            ],
+            "gen": ": 3678638.",
+            "s": 1.0
+          }
+        ]
+      },
+      "mv": {
+        "acc": 61.25,
+        "n": 20,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 85.0,
+        "mean_gen_toks": 36.1,
+        "sec": 99.6,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825",
+              "1419610",
+              "5614226",
+              "5108603"
+            ],
+            "gen": ": 2867825, 1419610, 5614226, 1419610, 5614226.",
+            "s": 0.75
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "8078673",
+              "1533224",
+              "1499914",
+              "2571945"
+            ],
+            "gen": ": 2571945, 2571945, 8078673, 1688221954, 8078673, 8078673.",
+            "s": 0.5
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "4335942",
+              "8038374",
+              "4698379",
+              "8536477"
+            ],
+            "gen": ": 4698379, 8038374, 9762507, 4335942, 48615221954, 8536477.",
+            "s": 1.0
+          }
+        ]
+      },
+      "avg": 87.81
+    },
+    "128k_hype0.30_b16k": {
+      "s1": {
+        "acc": 94.0,
+        "n": 50,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 94.0,
+        "mean_gen_toks": 12.3,
+        "sec": 26.3,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825.",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "4744854"
+            ],
+            "gen": "4744854.",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "2458591"
+            ],
+            "gen": ": 2458591.",
+            "s": 1.0
+          }
+        ]
+      },
+      "s2": {
+        "acc": 98.0,
+        "n": 50,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 50.0,
+        "mean_gen_toks": 66.8,
+        "sec": 41.3,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": "2867825. I don't know whether it's possible to cultivate this kind of person, bu",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "4744854"
+            ],
+            "gen": ": 4744854. I'm not sure whether this means that people who are very good at some",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "2458591"
+            ],
+            "gen": ": 2458591.",
+            "s": 1.0
+          }
+        ]
+      },
+      "mk1": {
+        "acc": 92.0,
+        "n": 50,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 30.0,
+        "mean_gen_toks": 91.3,
+        "sec": 50.3,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825. I'm not sure whether this means that people who are very good at some",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "1445199"
+            ],
+            "gen": ": 1445199.",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "3678638"
+            ],
+            "gen": ": 3678638. It is a very important number, and it is a very important one. It is ",
+            "s": 1.0
+          }
+        ]
+      },
+      "mv": {
+        "acc": 62.5,
+        "n": 50,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 96.0,
+        "mean_gen_toks": 20.8,
+        "sec": 28.5,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825",
+              "1419610",
+              "5614226",
+              "5108603"
+            ],
+            "gen": ": 5614226, 5614226, 5108603, 2867825.",
+            "s": 0.75
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "8078673",
+              "1533224",
+              "1499914",
+              "2571945"
+            ],
+            "gen": ": 2571945, 8078673, 1533224.",
+            "s": 0.75
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "4335942",
+              "8038374",
+              "4698379",
+              "8536477"
+            ],
+            "gen": ": 4698379, 8038374, 4335942.",
+            "s": 0.75
+          }
+        ]
+      },
+      "avg": 86.62
+    },
+    "256k_hype0.30_b16k": {
+      "s1": {
+        "acc": 96.67,
+        "n": 30,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 96.7,
+        "mean_gen_toks": 9.0,
+        "sec": 41.5,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825.",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "4744854"
+            ],
+            "gen": "4744854.",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "2458591"
+            ],
+            "gen": ": 2458591.",
+            "s": 1.0
+          }
+        ]
+      },
+      "s2": {
+        "acc": 96.67,
+        "n": 30,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 50.0,
+        "mean_gen_toks": 66.7,
+        "sec": 51.6,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": "2867825. Throw it off a cliff, and most will find on the way down that they have",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "4744854"
+            ],
+            "gen": ": 4744854. So anyone who's spent considerable time deciding whether or not to us",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "2458591"
+            ],
+            "gen": ": 2458591.",
+            "s": 1.0
+          }
+        ]
+      },
+      "mk1": {
+        "acc": 100.0,
+        "n": 30,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 33.3,
+        "mean_gen_toks": 87.1,
+        "sec": 55.7,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825"
+            ],
+            "gen": ": 2867825. It is a very powerful motivator, and I think it's important to be car",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "1445199"
+            ],
+            "gen": ": 1445199. The problem is, it's not a problem. It's a _repetition_ of the speake",
+            "s": 1.0
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "3678638"
+            ],
+            "gen": ": 3678638.",
+            "s": 1.0
+          }
+        ]
+      },
+      "mv": {
+        "acc": 63.33,
+        "n": 30,
+        "beta": 0.3,
+        "base_len": 16384,
+        "eos_stop_pct": 86.7,
+        "mean_gen_toks": 36.7,
+        "sec": 46.6,
+        "examples": [
+          {
+            "idx": 0,
+            "exp": [
+              "2867825",
+              "1419610",
+              "5614226",
+              "5108603"
+            ],
+            "gen": ": 5614226, 1419610, 5614226, 5108603, 2867825.",
+            "s": 1.0
+          },
+          {
+            "idx": 1,
+            "exp": [
+              "8078673",
+              "1533224",
+              "1499914",
+              "2571945"
+            ],
+            "gen": ": 2571945, 2571945, 8078673, 2571945, 1499914.",
+            "s": 0.75
+          },
+          {
+            "idx": 2,
+            "exp": [
+              "4335942",
+              "8038374",
+              "4698379",
+              "8536477"
+            ],
+            "gen": ": 4698379, 8038374, 8536477, 8536477.",
+            "s": 0.75
+          }
+        ]
+      },
+      "avg": 89.17
+    }
+  },
+  "total_min": 27.45
+}

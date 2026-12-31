@@ -1,0 +1,355 @@
+{
+  "checkpoint": "v33_8b_sft_v6d_mvmq.pt",
+  "max_seq_length": 1048576,
+  "n_per_task": 20,
+  "hype_beta": 0.3,
+  "hype_base_len": 16384,
+  "cpu_metas": [
+    {
+      "task_name": "niah_single_1",
+      "max_seq_length": 1048576,
+      "num_samples": 20,
+      "haystack_tiled": false,
+      "num_haystack": 41925,
+      "min_prompt_len": 1048200,
+      "mean_prompt_len": 1048204.3,
+      "max_prompt_len": 1048209,
+      "sample0_query": "tenuous-thirst",
+      "sample0_outputs": [
+        "2867825"
+      ],
+      "sec": 68.7
+    },
+    {
+      "task_name": "niah_single_2",
+      "max_seq_length": 1048576,
+      "num_samples": 20,
+      "haystack_tiled": true,
+      "num_haystack": 855500,
+      "min_prompt_len": 1048281,
+      "mean_prompt_len": 1048285.3,
+      "max_prompt_len": 1048290,
+      "sample0_query": "tenuous-thirst",
+      "sample0_outputs": [
+        "2867825"
+      ],
+      "sec": 100.7
+    },
+    {
+      "task_name": "niah_multikey_1",
+      "max_seq_length": 1048576,
+      "num_samples": 20,
+      "haystack_tiled": true,
+      "num_haystack": 855500,
+      "min_prompt_len": 1048332,
+      "mean_prompt_len": 1048338.2,
+      "max_prompt_len": 1048347,
+      "sample0_query": "tenuous-thirst",
+      "sample0_outputs": [
+        "2867825"
+      ],
+      "sec": 99.1
+    },
+    {
+      "task_name": "niah_multivalue",
+      "max_seq_length": 1048576,
+      "num_samples": 20,
+      "haystack_tiled": true,
+      "num_haystack": 855500,
+      "min_prompt_len": 1048330,
+      "mean_prompt_len": 1048341.7,
+      "max_prompt_len": 1048355,
+      "sample0_query": "tenuous-thirst",
+      "sample0_outputs": [
+        "2867825",
+        "1419610",
+        "5614226",
+        "5108603"
+      ],
+      "sec": 120.9
+    }
+  ],
+  "results": {
+    "s1": {
+      "task_name": "niah_single_1",
+      "short": "s1",
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "max_seq_length": 1048576,
+      "mean_prompt_len": 1048204.3,
+      "haystack_tiled": false,
+      "n": 20,
+      "beta": 0.3,
+      "base_len": 16384,
+      "acc": 100.0,
+      "eos_stop_pct": 100.0,
+      "mean_gen_toks": 5.0,
+      "mean_prefill_sec": 16.53,
+      "kv_cache_mib": 513.08,
+      "peak_vram_gb": 1.65,
+      "decode_tok_s_naive_cat": 37.8,
+      "sec": 332.1,
+      "examples": [
+        {
+          "idx": 0,
+          "len": 1048203,
+          "exp": [
+            "2867825"
+          ],
+          "gen": ": 2867825.",
+          "s": 1.0
+        },
+        {
+          "idx": 1,
+          "len": 1048206,
+          "exp": [
+            "4744854"
+          ],
+          "gen": "4744854.",
+          "s": 1.0
+        },
+        {
+          "idx": 2,
+          "len": 1048203,
+          "exp": [
+            "2458591"
+          ],
+          "gen": ": 2458591.",
+          "s": 1.0
+        },
+        {
+          "idx": 3,
+          "len": 1048203,
+          "exp": [
+            "1499914"
+          ],
+          "gen": "1499914.",
+          "s": 1.0
+        },
+        {
+          "idx": 4,
+          "len": 1048206,
+          "exp": [
+            "9478454"
+          ],
+          "gen": ": 9478454.",
+          "s": 1.0
+        }
+      ]
+    },
+    "s2": {
+      "task_name": "niah_single_2",
+      "short": "s2",
+      "gpu": "NVIDIA H200",
+      "max_seq_length": 1048576,
+      "mean_prompt_len": 1048285.3,
+      "haystack_tiled": true,
+      "n": 20,
+      "beta": 0.3,
+      "base_len": 16384,
+      "acc": 95.0,
+      "eos_stop_pct": 15.0,
+      "mean_gen_toks": 82.5,
+      "mean_prefill_sec": 16.15,
+      "kv_cache_mib": 513.12,
+      "peak_vram_gb": 1.65,
+      "decode_tok_s_naive_cat": 118.7,
+      "sec": 336.7,
+      "examples": [
+        {
+          "idx": 0,
+          "len": 1048284,
+          "exp": [
+            "2867825"
+          ],
+          "gen": "2867825. If you based the probabilities on word pairs, you'd end up with: > > > > > > > > ",
+          "s": 1.0
+        },
+        {
+          "idx": 1,
+          "len": 1048287,
+          "exp": [
+            "4744854"
+          ],
+          "gen": ": 4744854.",
+          "s": 1.0
+        },
+        {
+          "idx": 2,
+          "len": 1048284,
+          "exp": [
+            "2458591"
+          ],
+          "gen": ": 2458591. Co-founders really should be people you already know. And yet (unlike VCs) they",
+          "s": 1.0
+        },
+        {
+          "idx": 3,
+          "len": 1048284,
+          "exp": [
+            "1499914"
+          ],
+          "gen": ": 1499914. When you find (unlikely) that someone is unqualified, or who is just plain stup",
+          "s": 1.0
+        },
+        {
+          "idx": 4,
+          "len": 1048287,
+          "exp": [
+            "9478454"
+          ],
+          "gen": ": 9478454. My vote is in the average case. **Notes** [1] I'm not going to try to provide a",
+          "s": 1.0
+        }
+      ]
+    },
+    "mk1": {
+      "task_name": "niah_multikey_1",
+      "short": "mk1",
+      "gpu": "NVIDIA H200",
+      "max_seq_length": 1048576,
+      "mean_prompt_len": 1048338.2,
+      "haystack_tiled": true,
+      "n": 20,
+      "beta": 0.3,
+      "base_len": 16384,
+      "acc": 95.0,
+      "eos_stop_pct": 0.0,
+      "mean_gen_toks": 96.0,
+      "mean_prefill_sec": 16.47,
+      "kv_cache_mib": 513.14,
+      "peak_vram_gb": 1.65,
+      "decode_tok_s_naive_cat": 127.9,
+      "sec": 344.7,
+      "examples": [
+        {
+          "idx": 0,
+          "len": 1048338,
+          "exp": [
+            "2867825"
+          ],
+          "gen": ": 2867825. My guess is bad. My guess is bad. My guess is bad. My guess is bad. My guess is",
+          "s": 1.0
+        },
+        {
+          "idx": 1,
+          "len": 1048337,
+          "exp": [
+            "1445199"
+          ],
+          "gen": ": 2571945. My guess is bad. My vote is they'll always be annoyed by rules, but (unlike VCs",
+          "s": 0.0
+        },
+        {
+          "idx": 2,
+          "len": 1048343,
+          "exp": [
+            "3678638"
+          ],
+          "gen": ": 3678638. It was more prestigious to be one of the executive class riding the elephant. I",
+          "s": 1.0
+        },
+        {
+          "idx": 3,
+          "len": 1048335,
+          "exp": [
+            "8707870"
+          ],
+          "gen": ": 8707870. **Back when I was a kid (the starving part is actually quite easy), people migh",
+          "s": 1.0
+        },
+        {
+          "idx": 4,
+          "len": 1048340,
+          "exp": [
+            "2338687"
+          ],
+          "gen": ": 2338687. It was more prestigious to be one of the most important than simply being one o",
+          "s": 1.0
+        }
+      ]
+    },
+    "mv": {
+      "task_name": "niah_multivalue",
+      "short": "mv",
+      "gpu": "NVIDIA H200",
+      "max_seq_length": 1048576,
+      "mean_prompt_len": 1048341.7,
+      "haystack_tiled": true,
+      "n": 20,
+      "beta": 0.3,
+      "base_len": 16384,
+      "acc": 62.5,
+      "eos_stop_pct": 40.0,
+      "mean_gen_toks": 64.4,
+      "mean_prefill_sec": 16.54,
+      "kv_cache_mib": 513.14,
+      "peak_vram_gb": 1.65,
+      "decode_tok_s_naive_cat": 118.0,
+      "sec": 340.3,
+      "examples": [
+        {
+          "idx": 0,
+          "len": 1048336,
+          "exp": [
+            "2867825",
+            "1419610",
+            "5614226",
+            "5108603"
+          ],
+          "gen": ": 5614226, 7c5, 2867825, 2, 5108603, 2.6. [28] The statistical approach is not usually the",
+          "s": 0.75
+        },
+        {
+          "idx": 1,
+          "len": 1048330,
+          "exp": [
+            "8078673",
+            "1533224",
+            "1499914",
+            "2571945"
+          ],
+          "gen": ": 8078673, 2571945, 1533224.",
+          "s": 0.75
+        },
+        {
+          "idx": 2,
+          "len": 1048343,
+          "exp": [
+            "4335942",
+            "8038374",
+            "4698379",
+            "8536477"
+          ],
+          "gen": ": 4698379, 8038374, 9734398, 506671. [28] The last two are the most interesting: 7 of the ",
+          "s": 0.5
+        },
+        {
+          "idx": 3,
+          "len": 1048350,
+          "exp": [
+            "5661907",
+            "3608513",
+            "4612365",
+            "6647119"
+          ],
+          "gen": ": 6647119, 6647119, 6647119, 88721, 50667119. [28] The reason I'm going to name them is th",
+          "s": 0.25
+        },
+        {
+          "idx": 4,
+          "len": 1048343,
+          "exp": [
+            "5437923",
+            "1728977",
+            "8707870",
+            "9996414"
+          ],
+          "gen": ": 9996414, 5437923, 1728977, 48615221954, 1728977, 8707870, 1688221954. (The asterisk coul",
+          "s": 1.0
+        }
+      ]
+    }
+  },
+  "avg_4niah": 88.12,
+  "wall_min": 8.57
+}

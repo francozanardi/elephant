@@ -1,0 +1,550 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "transformers_version": "5.27.1",
+  "models": {
+    "smollm2_135m": {
+      "repo": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "params_m": 134.52,
+      "suites": {
+        "liquid_test_en": {
+          "n": 150,
+          "max_prompt_tok": 1885,
+          "strict": {
+            "valid_json_pct": 0.0,
+            "keys_exact_pct": 0.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "cleaned": {
+            "valid_json_pct": 0.0,
+            "keys_exact_pct": 0.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "sec": 114.1,
+          "samples": [
+            {
+              "idx": 1,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": false,
+              "clean_f1": 0.0,
+              "pred_head": "<document>\nAUT0-ALERT / M0N1TORING TICKET\nT1cket #: ECS-2024-0514-017\nSummar y: VPN login failures for remote staff\nImpact level: critical\nService: Evercrest VPN\nReported by: Nadia"
+            },
+            {
+              "idx": 0,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": false,
+              "clean_f1": 0.0,
+              "pred_head": "<document>\nHUMAN MEDICAL APPARATUS\n1st Floor, Isipho House, 28 Kildare Road, Claremont, Cape Town, 7708\nTel: 021 555 0148 | Fax: 021 555 0149 | admin@ihluzo-imaging.example\nPractic"
+            }
+          ]
+        },
+        "liquid_test_8k": {
+          "n": 50,
+          "max_prompt_tok": 7840,
+          "strict": {
+            "valid_json_pct": 0.0,
+            "keys_exact_pct": 0.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "cleaned": {
+            "valid_json_pct": 0.0,
+            "keys_exact_pct": 0.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "sec": 141.0,
+          "samples": [
+            {
+              "idx": 1,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": false,
+              "clean_f1": 0.0,
+              "pred_head": "<document>\n<document>\n<document>\n<document>\n<document>\n<document>\n<document>\n<document>\n<document>\n<document>\n<document>\n<document>\n<document>\n<document>\n<document>\n<document>\n<doc"
+            },
+            {
+              "idx": 0,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": false,
+              "clean_f1": 0.0,
+              "pred_head": "Isobel Addey Tate was a remarkable woman and her obituary in The Times 8th December, 1954 sums up her life and works. She was Mabel Anne, daughter of Sir Samuel Bagster Boulton, Bt"
+            }
+          ]
+        },
+        "liquid_unseen_en": {
+          "n": 149,
+          "max_prompt_tok": 1687,
+          "strict": {
+            "valid_json_pct": 0.0,
+            "keys_exact_pct": 0.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "cleaned": {
+            "valid_json_pct": 0.0,
+            "keys_exact_pct": 0.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "sec": 71.1,
+          "samples": [
+            {
+              "idx": 0,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": false,
+              "clean_f1": 0.0,
+              "pred_head": "MiraLingo Support: Your last payment of S$68.00 was received for your Daily Streak Plus (12-month) plan. Standard renewal price is now S$86.40; old price was S$72.00. If you do not"
+            },
+            {
+              "idx": 1,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": false,
+              "clean_f1": 0.0,
+              "pred_head": "<document>\nFrom: Marcus Renshaw <marcus.renshaw@greencourierlogistics.example>\nTo: Jenny Ashworth <fleet.admin@greencourierlogistics.example>\nDate: 02/04/2024\nSubject: Incident Rep"
+            }
+          ]
+        },
+        "json_mode_eval_zeroshot": {
+          "n": 100,
+          "max_prompt_tok": 560,
+          "strict": {
+            "valid_json_pct": 1.0,
+            "keys_exact_pct": 1.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "cleaned": {
+            "valid_json_pct": 53.0,
+            "keys_exact_pct": 5.0,
+            "field_f1_pct": 2.76,
+            "exact_obj_pct": 0.0
+          },
+          "sec": 73.2,
+          "samples": [
+            {
+              "idx": 0,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": true,
+              "clean_f1": 0.0,
+              "pred_head": "<document>\nI'm currently configuring a wireless access point for our office network and I need to generate a JSON object that accurately represents its settings. The access point's"
+            },
+            {
+              "idx": 1,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": false,
+              "clean_f1": 0.0,
+              "pred_head": "I'm ready to assist you with the JSON Schema you provided. Please provide the JSON Schema as a JSON object, and I'll be able to extract the necessary constraints and patterns from "
+            }
+          ]
+        },
+        "paraloq_zeroshot": {
+          "n": 150,
+          "max_prompt_tok": 2740,
+          "strict": {
+            "valid_json_pct": 0.0,
+            "keys_exact_pct": 0.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "cleaned": {
+            "valid_json_pct": 10.0,
+            "keys_exact_pct": 0.67,
+            "field_f1_pct": 0.8,
+            "exact_obj_pct": 0.67
+          },
+          "sec": 109.4,
+          "samples": [
+            {
+              "idx": 0,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": false,
+              "clean_f1": 0.0,
+              "pred_head": "```json\n{\n  \"patient\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"patientId\": {\n        \"type\": \"string\",\n        \"minLength\": 1,\n        \"maxLength\": 255\n      },\n      \"f"
+            },
+            {
+              "idx": 1,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": false,
+              "clean_f1": 0.0,
+              "pred_head": "```json\n{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"title\": \"Medical Test Results\",\n  \"type\": \"object\",\n  \"required\": [\"testId\", \"testName\", \"result\", \"units\", \"re"
+            }
+          ]
+        }
+      }
+    },
+    "lfm25_350m": {
+      "repo": "LiquidAI/LFM2.5-350M",
+      "params_m": 354.48,
+      "suites": {
+        "liquid_test_en": {
+          "n": 150,
+          "max_prompt_tok": 1776,
+          "strict": {
+            "valid_json_pct": 0.0,
+            "keys_exact_pct": 0.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "cleaned": {
+            "valid_json_pct": 94.0,
+            "keys_exact_pct": 84.67,
+            "field_f1_pct": 59.59,
+            "exact_obj_pct": 5.33
+          },
+          "sec": 90.0,
+          "samples": [
+            {
+              "idx": 1,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": true,
+              "clean_f1": 1.0,
+              "pred_head": "```json\n{\n  \"incident_id\": \"ECS-2024-0514-017\",\n  \"title\": \"VPN login failures for remote staff\",\n  \"severity\": \"critical\",\n  \"affected_system\": \"Evercrest VPN\",\n  \"reported_by\": \""
+            },
+            {
+              "idx": 0,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": true,
+              "clean_f1": 0.7,
+              "pred_head": "```json\n{\n  \"patient_name\": \"Thandiwe Ndlovu\",\n  \"provider_name\": \"Umoya Health Plan\",\n  \"clinic_name\": \"Ihluzo Diagnostic Imaging\",\n  \"appointment_date\": \"2027-04-15\",\n  \"appointm"
+            }
+          ]
+        },
+        "liquid_test_8k": {
+          "n": 50,
+          "max_prompt_tok": 8361,
+          "strict": {
+            "valid_json_pct": 20.0,
+            "keys_exact_pct": 0.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "cleaned": {
+            "valid_json_pct": 86.0,
+            "keys_exact_pct": 6.0,
+            "field_f1_pct": 8.8,
+            "exact_obj_pct": 0.0
+          },
+          "sec": 103.9,
+          "samples": [
+            {
+              "idx": 1,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": false,
+              "clean_f1": 0.0,
+              "pred_head": "{\"document\": {\"title\": \"IT incident report\", \"type\": \"object\", \"properties\": {\"incident_id\": \"T1cket #: ECS-2024-0514-017\", \"title\": \"VPN login failures for remote staff\", \"severit"
+            },
+            {
+              "idx": 0,
+              "strict_valid": true,
+              "strict_f1": 0.0,
+              "clean_valid": true,
+              "clean_f1": 0.0,
+              "pred_head": "{\"title\": \"Medical appointment reminder\", \"type\": \"object\", \"properties\": {\"patient_name\": \"Isobel Addey Tate\", \"provider_name\": \"Mabel Stobart\", \"clinic_name\": \"Graylingwell Hospi"
+            }
+          ]
+        },
+        "liquid_unseen_en": {
+          "n": 149,
+          "max_prompt_tok": 1570,
+          "strict": {
+            "valid_json_pct": 0.0,
+            "keys_exact_pct": 0.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "cleaned": {
+            "valid_json_pct": 97.32,
+            "keys_exact_pct": 84.56,
+            "field_f1_pct": 64.66,
+            "exact_obj_pct": 4.7
+          },
+          "sec": 38.4,
+          "samples": [
+            {
+              "idx": 0,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": true,
+              "clean_f1": 0.5,
+              "pred_head": "```json\n{\n  \"service_name\": \"Daily Streak Plus\",\n  \"customer_name\": \"Priya Nair\",\n  \"plan\": \"12-month\",\n  \"renewal_date\": \"06/06/2026\",\n  \"renewal_price\": 86.40,\n  \"currency\": \"SGD"
+            },
+            {
+              "idx": 1,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": true,
+              "clean_f1": 0.4545,
+              "pred_head": "```json\n{\n  \"report_number\": \"GCL-INC-2024-0087\",\n  \"accident_date\": \"29/03/2024\",\n  \"accident_time\": \"approximately 9:45 am\",\n  \"location\": \"Corner of Bourke Street and Exhibition"
+            }
+          ]
+        },
+        "json_mode_eval_zeroshot": {
+          "n": 100,
+          "max_prompt_tok": 532,
+          "strict": {
+            "valid_json_pct": 0.0,
+            "keys_exact_pct": 0.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "cleaned": {
+            "valid_json_pct": 100.0,
+            "keys_exact_pct": 82.0,
+            "field_f1_pct": 78.56,
+            "exact_obj_pct": 56.0
+          },
+          "sec": 41.3,
+          "samples": [
+            {
+              "idx": 0,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": true,
+              "clean_f1": 0.6667,
+              "pred_head": "```json\n{\n  \"ssid\": \"OfficeNetSecure\",\n  \"securityProtocol\": \"WPA2-Enterprise\",\n  \"bandwidth\": \"up to 1300 Mbps\"\n}\n```"
+            },
+            {
+              "idx": 1,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": true,
+              "clean_f1": 0.0,
+              "pred_head": "```json\n{\n  \"$id\": \"https://example.com/fstab\",\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"required\": [\n    \"/\"\n  ],\n  \"properties\": {\n    \"device\": {\n      \"t"
+            }
+          ]
+        },
+        "paraloq_zeroshot": {
+          "n": 150,
+          "max_prompt_tok": 2681,
+          "strict": {
+            "valid_json_pct": 0.0,
+            "keys_exact_pct": 0.0,
+            "field_f1_pct": 0.0,
+            "exact_obj_pct": 0.0
+          },
+          "cleaned": {
+            "valid_json_pct": 74.67,
+            "keys_exact_pct": 36.67,
+            "field_f1_pct": 40.12,
+            "exact_obj_pct": 8.0
+          },
+          "sec": 81.3,
+          "samples": [
+            {
+              "idx": 0,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": true,
+              "clean_f1": 0.1579,
+              "pred_head": "```json\n{\n  \"prescription\": {\n    \"prescriptionId\": \"RX123456\",\n    \"patient\": \"Jane Doe\",\n    \"medication\": \"Albuterol\",\n    \"dosage\": 200,\n    \"units\": \"mcg\",\n    \"instructions\":"
+            },
+            {
+              "idx": 1,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": false,
+              "clean_f1": 0.0,
+              "pred_head": "```json\n{\n  \"MedicalTestResults\": {\n    \"testId\": \"MT12345\",\n    \"testName\": \"Complete Blood Count\",\n    \"result\": 12.5,\n    \"units\": \"g/dL\",\n    \"referenceRange\": \"12.0 - 16.0 g/d"
+            }
+          ]
+        }
+      }
+    },
+    "qwen35_0.8b": {
+      "repo": "Qwen/Qwen3.5-0.8B",
+      "params_m": 852.99,
+      "suites": {
+        "liquid_test_en": {
+          "n": 150,
+          "max_prompt_tok": 1781,
+          "strict": {
+            "valid_json_pct": 91.33,
+            "keys_exact_pct": 86.0,
+            "field_f1_pct": 71.41,
+            "exact_obj_pct": 10.67
+          },
+          "cleaned": {
+            "valid_json_pct": 91.33,
+            "keys_exact_pct": 86.0,
+            "field_f1_pct": 71.41,
+            "exact_obj_pct": 10.67
+          },
+          "sec": 220.0,
+          "samples": [
+            {
+              "idx": 1,
+              "strict_valid": true,
+              "strict_f1": 0.8182,
+              "clean_valid": true,
+              "clean_f1": 0.8182,
+              "pred_head": "{\"incident_id\":\"ECS-2024-0514-017\",\"title\":\"VPN login failures for remote staff\",\"severity\":\"critical\",\"affected_system\":\"Evercrest VPN\",\"reported_by\":\"Nadia Jory\",\"assigned_to\":\"P"
+            },
+            {
+              "idx": 0,
+              "strict_valid": true,
+              "strict_f1": 0.8,
+              "clean_valid": true,
+              "clean_f1": 0.8,
+              "pred_head": "{\n  \"patient_name\": \"Thandiwe Ndlovu\",\n  \"provider_name\": \"Dr Lerato Mokoena\",\n  \"clinic_name\": \"Ihluzo Diagnostic Imaging\",\n  \"appointment_date\": \"2027-04-15\",\n  \"appointment_time"
+            }
+          ]
+        },
+        "liquid_test_8k": {
+          "n": 50,
+          "max_prompt_tok": 8441,
+          "strict": {
+            "valid_json_pct": 88.0,
+            "keys_exact_pct": 80.0,
+            "field_f1_pct": 64.43,
+            "exact_obj_pct": 10.0
+          },
+          "cleaned": {
+            "valid_json_pct": 88.0,
+            "keys_exact_pct": 80.0,
+            "field_f1_pct": 64.43,
+            "exact_obj_pct": 10.0
+          },
+          "sec": 265.9,
+          "samples": [
+            {
+              "idx": 1,
+              "strict_valid": true,
+              "strict_f1": 0.8182,
+              "clean_valid": true,
+              "clean_f1": 0.8182,
+              "pred_head": "{\n  \"incident_id\": \"ECS-2024-0514-017\",\n  \"title\": \"VPN login failures for remote staff\",\n  \"severity\": \"critical\",\n  \"affected_system\": \"Evercrest VPN\",\n  \"reported_by\": \"Nadia Jo"
+            },
+            {
+              "idx": 0,
+              "strict_valid": true,
+              "strict_f1": 0.8,
+              "clean_valid": true,
+              "clean_f1": 0.8,
+              "pred_head": "{\n  \"patient_name\": \"Thandiwe Ndlovu\",\n  \"provider_name\": \"Dr Lerato Mokoena\",\n  \"clinic_name\": \"Ihluzo Diagnostic Imaging\",\n  \"appointment_date\": \"15 April 2027\",\n  \"appointment_t"
+            }
+          ]
+        },
+        "liquid_unseen_en": {
+          "n": 149,
+          "max_prompt_tok": 1587,
+          "strict": {
+            "valid_json_pct": 99.33,
+            "keys_exact_pct": 80.54,
+            "field_f1_pct": 77.56,
+            "exact_obj_pct": 15.44
+          },
+          "cleaned": {
+            "valid_json_pct": 99.33,
+            "keys_exact_pct": 80.54,
+            "field_f1_pct": 77.56,
+            "exact_obj_pct": 15.44
+          },
+          "sec": 133.9,
+          "samples": [
+            {
+              "idx": 0,
+              "strict_valid": true,
+              "strict_f1": 0.625,
+              "clean_valid": true,
+              "clean_f1": 0.625,
+              "pred_head": "{\n  \"service_name\": \"Daily Streak Plus (12-month)\",\n  \"customer_name\": \"Priya Nair\",\n  \"plan\": \"Daily Streak Plus (12-month)\",\n  \"renewal_date\": \"06/06/2026\",\n  \"renewal_price\": 86"
+            },
+            {
+              "idx": 1,
+              "strict_valid": true,
+              "strict_f1": 0.5455,
+              "clean_valid": true,
+              "clean_f1": 0.5455,
+              "pred_head": "{\n  \"report_number\": \"GCL-INC-2024-0087\",\n  \"accident_date\": \"29/03/2024\",\n  \"accident_time\": \"approximately 9:45 am\",\n  \"location\": \"Corner of Bourke Street and Exhibition Street,"
+            }
+          ]
+        },
+        "json_mode_eval_zeroshot": {
+          "n": 100,
+          "max_prompt_tok": 549,
+          "strict": {
+            "valid_json_pct": 92.0,
+            "keys_exact_pct": 80.0,
+            "field_f1_pct": 73.86,
+            "exact_obj_pct": 65.0
+          },
+          "cleaned": {
+            "valid_json_pct": 92.0,
+            "keys_exact_pct": 80.0,
+            "field_f1_pct": 73.86,
+            "exact_obj_pct": 65.0
+          },
+          "sec": 100.2,
+          "samples": [
+            {
+              "idx": 0,
+              "strict_valid": true,
+              "strict_f1": 0.0,
+              "clean_valid": true,
+              "clean_f1": 0.0,
+              "pred_head": "{\"title\":\"WirelessAccessPoint\",\"type\":\"object\",\"properties\":{\"ssid\":\"OfficeNetSecure\",\"securityProtocol\":\"WPA2-Enterprise\",\"bandwidth\":\"1300 Mbps\"},\"required\":[\"ssid\",\"securityProt"
+            },
+            {
+              "idx": 1,
+              "strict_valid": true,
+              "strict_f1": 0.0,
+              "clean_valid": true,
+              "clean_f1": 0.0,
+              "pred_head": "{\n  \"$id\": \"https://example.com/fstab\",\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"type\": \"object\",\n  \"required\": [\"/\"],\n  \"properties\": {\n    \"/\": {\n      \"ty"
+            }
+          ]
+        },
+        "paraloq_zeroshot": {
+          "n": 150,
+          "max_prompt_tok": 2814,
+          "strict": {
+            "valid_json_pct": 67.33,
+            "keys_exact_pct": 54.0,
+            "field_f1_pct": 47.61,
+            "exact_obj_pct": 21.33
+          },
+          "cleaned": {
+            "valid_json_pct": 67.33,
+            "keys_exact_pct": 54.0,
+            "field_f1_pct": 47.61,
+            "exact_obj_pct": 21.33
+          },
+          "sec": 226.9,
+          "samples": [
+            {
+              "idx": 0,
+              "strict_valid": true,
+              "strict_f1": 0.95,
+              "clean_valid": true,
+              "clean_f1": 0.95,
+              "pred_head": "{\n  \"prescription\": {\n    \"prescriptionId\": \"RX123456\",\n    \"patient\": {\n      \"patientId\": \"PT123456\",\n      \"firstName\": \"Jane\",\n      \"lastName\": \"Doe\",\n      \"dateOfBirth\": \"19"
+            },
+            {
+              "idx": 1,
+              "strict_valid": false,
+              "strict_f1": 0.0,
+              "clean_valid": false,
+              "clean_f1": 0.0,
+              "pred_head": "{\n  \"patient\": {\n    \"name\": \"John Doe\",\n    \"dateOfBirth\": \"1980-01-01\",\n    \"gender\": \"male\",\n    \"contactInfo\": {\n      \"phone\": \"555-987-6543\",\n      \"email\": \"john.doe@example"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "total_min": 16.37
+}

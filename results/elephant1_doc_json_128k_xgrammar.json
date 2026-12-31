@@ -1,0 +1,316 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "checkpoint": "v33_8b_sft_v6d_mvmq.pt",
+  "free_long": {
+    "liquid_test_32k": {
+      "n": 30,
+      "mean_prompt_tok": 31383,
+      "beta": 0.0,
+      "base_len": 65536,
+      "valid_json_pct": 83.33,
+      "keys_exact_pct": 73.33,
+      "field_f1_pct": 52.17,
+      "exact_obj_pct": 3.33,
+      "schema_compiled_pct": null,
+      "sec": 25.4,
+      "samples": [
+        {
+          "idx": 0,
+          "n_tok": 31984,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 0.9,
+          "pred_head": "{\"patient_name\": \"Thandiwe Ndlovu\", \"provider_name\": \"Lerato Mokoena\", \"clinic_name\": \"Ihluzo Diagnostic Imaging\", \"appointment_date\": \"2027-04-15\", \"appointment_time\": \"11:00\", \"a"
+        },
+        {
+          "idx": 1,
+          "n_tok": 31245,
+          "valid": false,
+          "keys_exact": false,
+          "f1": 0.0,
+          "pred_head": "{\"incident_id\": \"ECS-2024-0514-017\", \"title\": \"Vacuum\", \"severity\": \"critical\", \"affected_system\": \"Evercrest VPN\", \"reported_by\": \"Nadia Jory\", \"assigned_to\": \"Priya Chandra\", \"st"
+        }
+      ]
+    },
+    "liquid_test_64k": {
+      "n": 30,
+      "mean_prompt_tok": 62865,
+      "beta": 0.3,
+      "base_len": 16384,
+      "valid_json_pct": 90.0,
+      "keys_exact_pct": 76.67,
+      "field_f1_pct": 49.62,
+      "exact_obj_pct": 0.0,
+      "schema_compiled_pct": null,
+      "sec": 26.4,
+      "samples": [
+        {
+          "idx": 0,
+          "n_tok": 63451,
+          "valid": true,
+          "keys_exact": false,
+          "f1": 0.0,
+          "pred_head": "{\"tripID\": \"TX1234AB\", \"driverID\": \"DR9876XY\", \"fare\": 47.5, \"distance\": 15.3, \"timestamp\": \"2027-04-05T11:30:52Z\"}"
+        },
+        {
+          "idx": 1,
+          "n_tok": 62710,
+          "valid": true,
+          "keys_exact": false,
+          "f1": 0.0,
+          "pred_head": "{\"MiningSiteDataEntry\": {\"siteName\": \"Eagle Mountain Mine\", \"coordinates\": {\"latitude\": 36.7783, \"longitude\": -119.4179}, \"operationalStatus\": \"operational\"}}"
+        }
+      ]
+    },
+    "liquid_test_128k": {
+      "n": 25,
+      "mean_prompt_tok": 125795,
+      "beta": 0.3,
+      "base_len": 65536,
+      "valid_json_pct": 84.0,
+      "keys_exact_pct": 56.0,
+      "field_f1_pct": 34.21,
+      "exact_obj_pct": 0.0,
+      "schema_compiled_pct": null,
+      "sec": 31.7,
+      "samples": [
+        {
+          "idx": 0,
+          "n_tok": 126407,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 0.7,
+          "pred_head": "{\"patient_name\": \"Thandiwe Ndlovu\", \"provider_name\": \"Lila\", \"clinic_name\": \"Ihluzo Diagnostic Imaging\", \"appointment_date\": \"2027-04-15\", \"appointment_time\": \"11:00\", \"appointment"
+        },
+        {
+          "idx": 1,
+          "n_tok": 125658,
+          "valid": false,
+          "keys_exact": false,
+          "f1": 0.0,
+          "pred_head": "{\"ContainerShipment\": {\"shipmentId\": \"SHP-4523-XD21\", \"origin\": \"Charlotte, North Carolina\", \"destination\": \"San Francisco, California\", \"containerDetails\": [{\"containerId\": \"CNT-1"
+        }
+      ]
+    }
+  },
+  "xgrammar_short": {
+    "liquid_test_en": {
+      "n": 150,
+      "valid_json_pct": 97.33,
+      "keys_exact_pct": 97.33,
+      "field_f1_pct": 67.77,
+      "exact_obj_pct": 12.0,
+      "schema_compiled_pct": 100.0,
+      "sec": 19.5,
+      "samples": [
+        {
+          "idx": 1,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 0.7273,
+          "pred_head": "{\"incident_id\": \"ECN-2024-0514-017\", \"title\": \"Vacuum VPN\", \"severity\": \"critical\", \"affected_system\": \"Evercrest VPN\", \"reported_by\": \"Nadia Jory\", \"assigned_to\": \"Priya Chandra\","
+        },
+        {
+          "idx": 0,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 1.0,
+          "pred_head": "{\"patient_name\": \"Thandiwe Ndlovu\", \"provider_name\": \"Lerato Mokoena\", \"clinic_name\": \"Ihluzo Diagnostic Imaging\", \"appointment_date\": \"2027-04-15\", \"appointment_time\": \"11:00\", \"a"
+        }
+      ]
+    },
+    "liquid_test_8k": {
+      "n": 50,
+      "valid_json_pct": 96.0,
+      "keys_exact_pct": 96.0,
+      "field_f1_pct": 68.45,
+      "exact_obj_pct": 10.0,
+      "schema_compiled_pct": 100.0,
+      "sec": 11.6,
+      "samples": [
+        {
+          "idx": 1,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 0.7273,
+          "pred_head": "{\"incident_id\": \"ECN-2024-0514-017\", \"title\": \"Vacuum\", \"severity\": \"critical\", \"affected_system\": \"Evercrest VPN\", \"reported_by\": \"Nadia Jory\", \"assigned_to\": \"Priya Chandra\", \"st"
+        },
+        {
+          "idx": 0,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 1.0,
+          "pred_head": "{\"patient_name\": \"Thandiwe Ndlovu\", \"provider_name\": \"Lerato Mokoena\", \"clinic_name\": \"Ihluzo Diagnostic Imaging\", \"appointment_date\": \"2027-04-15\", \"appointment_time\": \"11:00\", \"a"
+        }
+      ]
+    },
+    "liquid_unseen_en": {
+      "n": 149,
+      "valid_json_pct": 100.0,
+      "keys_exact_pct": 100.0,
+      "field_f1_pct": 58.94,
+      "exact_obj_pct": 2.01,
+      "schema_compiled_pct": 100.0,
+      "sec": 14.9,
+      "samples": [
+        {
+          "idx": 0,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 0.75,
+          "pred_head": "{\"service_name\": \"Daily Streak Plus\", \"customer_name\": \"Priya Nair\", \"plan\": \"Renewal reminder\", \"renewal_date\": \"2026-06-06\", \"renewal_price\": 86.4, \"currency\": \"SGD\", \"payment_ca"
+        },
+        {
+          "idx": 1,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 0.3571,
+          "pred_head": "{\"report_number\": \"GCL-INC-2024-0087\", \"accident_date\": \"2024-03-29\", \"accident_time\": \"09:45\", \"location\": \" Corner of Bourke Street and Exhibition Street, Melbourne VIC 3000\", \"r"
+        }
+      ]
+    },
+    "json_mode_eval_zeroshot": {
+      "n": 100,
+      "valid_json_pct": 93.0,
+      "keys_exact_pct": 80.0,
+      "field_f1_pct": 69.69,
+      "exact_obj_pct": 30.0,
+      "schema_compiled_pct": 100.0,
+      "sec": 10.2,
+      "samples": [
+        {
+          "idx": 0,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 0.6667,
+          "pred_head": "{\"ssid\": \"OfficeNetSecure\", \"securityProtocol\": \"WPA2-Enterprise\", \"bandwidth\": \"13.5 GHz\"}"
+        },
+        {
+          "idx": 1,
+          "valid": true,
+          "keys_exact": false,
+          "f1": 0.0667,
+          "pred_head": "{\"/\": {\"device\": \"mount_point\", \"mount_point\": \"/etc/fstab\", \"file_system_type\": \"mount_point\", \"options\": \"mount_point\", \"dump\": \"1\", \"pass\": \"1\"}, \"/>\": {\"device\": \"mount_point\","
+        }
+      ]
+    },
+    "paraloq_zeroshot": {
+      "n": 150,
+      "valid_json_pct": 70.67,
+      "keys_exact_pct": 37.33,
+      "field_f1_pct": 34.54,
+      "exact_obj_pct": 3.33,
+      "schema_compiled_pct": 99.3,
+      "sec": 28.5,
+      "samples": [
+        {
+          "idx": 0,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 0.7027,
+          "pred_head": "{\"prescription\": {\"prescriptionId\": \"RX123456\", \"patient\": {\"patientId\": \"PT123456\", \"firstName\": \"Jane Doe\", \"lastName\": \"Bob Johnson\", \"dateOfBirth\": \"1980-01-01\", \"gender\": \"fem"
+        },
+        {
+          "idx": 1,
+          "valid": false,
+          "keys_exact": false,
+          "f1": 0.0,
+          "pred_head": "{\"name\": \"John Doe\", \"specialty\": \" Hematology\", \"contactInfo\": {\"phone\": 555, \"email\": \"john.doe@example.com\", \"contactInfo\": {\"phone\": 555, \"email\": \"john.doe@example.com\", \"cont"
+        }
+      ]
+    }
+  },
+  "xgrammar_long": {
+    "liquid_test_32k": {
+      "n": 30,
+      "mean_prompt_tok": 31383,
+      "beta": 0.0,
+      "base_len": 65536,
+      "valid_json_pct": 96.67,
+      "keys_exact_pct": 96.67,
+      "field_f1_pct": 65.92,
+      "exact_obj_pct": 6.67,
+      "schema_compiled_pct": 100.0,
+      "sec": 25.1,
+      "samples": [
+        {
+          "idx": 0,
+          "n_tok": 31984,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 0.9,
+          "pred_head": "{\"patient_name\": \"Thandiwe Ndlovu\", \"provider_name\": \"Lerato Mokoena\", \"clinic_name\": \"Ihluzo Diagnostic Imaging\", \"appointment_date\": \"2027-04-15\", \"appointment_time\": \"11:00\", \"a"
+        },
+        {
+          "idx": 1,
+          "n_tok": 31245,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 0.8182,
+          "pred_head": "{\"incident_id\": \"ECS-2024-0514-017\", \"title\": \"Vacuum\", \"severity\": \"critical\", \"affected_system\": \"Evercrest VPN\", \"reported_by\": \"Nadia Jory\", \"assigned_to\": \"Priya Chandra\", \"st"
+        }
+      ]
+    },
+    "liquid_test_64k": {
+      "n": 30,
+      "mean_prompt_tok": 62865,
+      "beta": 0.3,
+      "base_len": 16384,
+      "valid_json_pct": 96.67,
+      "keys_exact_pct": 96.67,
+      "field_f1_pct": 65.21,
+      "exact_obj_pct": 3.33,
+      "schema_compiled_pct": 100.0,
+      "sec": 28.7,
+      "samples": [
+        {
+          "idx": 0,
+          "n_tok": 63451,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 0.7,
+          "pred_head": "{\"patient_name\": \"Thandiwe Ndlovu\", \"provider_name\": \"Lerato Mokoena\", \"clinic_name\": \"Ihluzo Diagnostic Imaging\", \"appointment_date\": \"2027-04-14\", \"appointment_time\": \"11:00\", \"a"
+        },
+        {
+          "idx": 1,
+          "n_tok": 62710,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 0.8182,
+          "pred_head": "{\"incident_id\": \"ECS-2024-0514-017\", \"title\": \"Vacuum\", \"severity\": \"critical\", \"affected_system\": \"Evercrest VPN\", \"reported_by\": \"Nadia Jory\", \"assigned_to\": \"Priya Chandra\", \"st"
+        }
+      ]
+    },
+    "liquid_test_128k": {
+      "n": 25,
+      "mean_prompt_tok": 125795,
+      "beta": 0.3,
+      "base_len": 65536,
+      "valid_json_pct": 92.0,
+      "keys_exact_pct": 92.0,
+      "field_f1_pct": 59.73,
+      "exact_obj_pct": 0.0,
+      "schema_compiled_pct": 100.0,
+      "sec": 34.3,
+      "samples": [
+        {
+          "idx": 0,
+          "n_tok": 126407,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 0.7,
+          "pred_head": "{\"patient_name\": \"Thandiwe Ndlovu\", \"provider_name\": \"Lila\", \"clinic_name\": \"Ihluzo Diagnostic Imaging\", \"appointment_date\": \"2027-04-15\", \"appointment_time\": \"11:00\", \"appointment"
+        },
+        {
+          "idx": 1,
+          "n_tok": 125658,
+          "valid": true,
+          "keys_exact": true,
+          "f1": 0.6364,
+          "pred_head": "{\"incident_id\": \"INV12345X\", \"title\": \"Protocol\", \"severity\": \"high\", \"affected_system\": \"Evercrest VPN\", \"reported_by\": \"Nadia Jory\", \"assigned_to\": \"Priya Chandra\", \"start_date\":"
+        }
+      ]
+    }
+  },
+  "total_min": 4.78
+}

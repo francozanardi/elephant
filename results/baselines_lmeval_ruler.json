@@ -1,0 +1,970 @@
+{
+  "gpu": "NVIDIA H200",
+  "transformers_version": "5.27.1",
+  "lm_eval_version": "0.4.13",
+  "models": {
+    "smollm2_135m": {
+      "repo": "HuggingFaceTB/SmolLM2-135M",
+      "params_m": 134.52,
+      "capabilities": {
+        "lambada_openai": {
+          "sample_len": 5153.0,
+          "perplexity,none": 19.04402,
+          "perplexity_stderr,none": 0.62916,
+          "acc,none": 0.4281,
+          "acc_stderr,none": 0.00689
+        },
+        "arc_easy": {
+          "sample_len": 2376.0,
+          "acc,none": 0.64268,
+          "acc_stderr,none": 0.00983,
+          "acc_norm,none": 0.58586,
+          "acc_norm_stderr,none": 0.01011
+        },
+        "arc_challenge": {
+          "sample_len": 1172.0,
+          "acc,none": 0.27901,
+          "acc_stderr,none": 0.01311,
+          "acc_norm,none": 0.29437,
+          "acc_norm_stderr,none": 0.01332
+        },
+        "piqa": {
+          "sample_len": 1838.0,
+          "acc,none": 0.68226,
+          "acc_stderr,none": 0.01086,
+          "acc_norm,none": 0.6839,
+          "acc_norm_stderr,none": 0.01085
+        },
+        "hellaswag": {
+          "sample_len": 10042.0,
+          "acc,none": 0.35451,
+          "acc_stderr,none": 0.00477,
+          "acc_norm,none": 0.43119,
+          "acc_norm_stderr,none": 0.00494
+        },
+        "winogrande": {
+          "sample_len": 1267.0,
+          "acc,none": 0.52249,
+          "acc_stderr,none": 0.01404
+        },
+        "wikitext": {
+          "sample_len": 62.0,
+          "word_perplexity,none": 25.53886,
+          "byte_perplexity,none": 1.83296,
+          "bits_per_byte,none": 0.87418
+        },
+        "avg_6bm_std": 50.05,
+        "avg_5bm_no_lam": 51.49,
+        "sec": 193.6
+      },
+      "ruler_official": {
+        "4k": {
+          "niah_single_1": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 41.5
+          },
+          "niah_single_2": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 27.0
+          },
+          "niah_single_3": {
+            "acc": 28.0,
+            "n": 25,
+            "sec": 14.1
+          },
+          "niah_multikey_1": {
+            "acc": 64.0,
+            "n": 25,
+            "sec": 13.8
+          },
+          "niah_multikey_2": {
+            "acc": 4.0,
+            "n": 25,
+            "sec": 26.7
+          },
+          "niah_multikey_3": {
+            "acc": 8.0,
+            "n": 25,
+            "sec": 28.6
+          },
+          "niah_multivalue": {
+            "acc": 71.0,
+            "n": 25,
+            "sec": 13.7
+          },
+          "niah_multiquery": {
+            "acc": 20.0,
+            "n": 25,
+            "sec": 17.0
+          },
+          "ruler_vt": {
+            "acc": 19.2,
+            "n": 25,
+            "sec": 11.6
+          },
+          "ruler_cwe": {
+            "acc": 0.0,
+            "n": 25,
+            "sec": 11.4
+          },
+          "ruler_fwe": {
+            "acc": 32.0,
+            "n": 25,
+            "sec": 13.3
+          },
+          "ruler_qa_squad": {
+            "acc": 15.0,
+            "n": 25,
+            "sec": 11.3
+          },
+          "ruler_qa_hotpot": {
+            "acc": 44.0,
+            "n": 25,
+            "sec": 32.4
+          },
+          "_avg_niah8": 49.38,
+          "_avg_non5": 22.04,
+          "_avg_13": 38.86
+        }
+      },
+      "ruler_long": {}
+    },
+    "lfm25_350m": {
+      "repo": "LiquidAI/LFM2.5-350M",
+      "params_m": 354.48,
+      "capabilities": {
+        "lambada_openai": {
+          "sample_len": 5153.0,
+          "perplexity,none": 364.32554,
+          "perplexity_stderr,none": 28.25492,
+          "acc,none": 0.2746,
+          "acc_stderr,none": 0.00622
+        },
+        "arc_easy": {
+          "sample_len": 2376.0,
+          "acc,none": 0.60396,
+          "acc_stderr,none": 0.01004,
+          "acc_norm,none": 0.57323,
+          "acc_norm_stderr,none": 0.01015
+        },
+        "arc_challenge": {
+          "sample_len": 1172.0,
+          "acc,none": 0.32423,
+          "acc_stderr,none": 0.01368,
+          "acc_norm,none": 0.34812,
+          "acc_norm_stderr,none": 0.01392
+        },
+        "piqa": {
+          "sample_len": 1838.0,
+          "acc,none": 0.65615,
+          "acc_stderr,none": 0.01108,
+          "acc_norm,none": 0.65615,
+          "acc_norm_stderr,none": 0.01108
+        },
+        "hellaswag": {
+          "sample_len": 10042.0,
+          "acc,none": 0.36706,
+          "acc_stderr,none": 0.00481,
+          "acc_norm,none": 0.43846,
+          "acc_norm_stderr,none": 0.00495
+        },
+        "winogrande": {
+          "sample_len": 1267.0,
+          "acc,none": 0.54933,
+          "acc_stderr,none": 0.01398
+        },
+        "wikitext": {
+          "sample_len": 62.0,
+          "word_perplexity,none": 1109.07202,
+          "byte_perplexity,none": 3.71042,
+          "bits_per_byte,none": 1.89158
+        },
+        "avg_6bm_std": 47.84,
+        "avg_5bm_no_lam": 51.92,
+        "sec": 185.4
+      },
+      "ruler_official": {
+        "4k": {
+          "niah_single_1": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 6.5
+          },
+          "niah_single_2": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 5.3
+          },
+          "niah_single_3": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 10.9
+          },
+          "niah_multikey_1": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 5.7
+          },
+          "niah_multikey_2": {
+            "acc": 68.0,
+            "n": 25,
+            "sec": 7.0
+          },
+          "niah_multikey_3": {
+            "acc": 12.0,
+            "n": 25,
+            "sec": 19.7
+          },
+          "niah_multivalue": {
+            "acc": 66.0,
+            "n": 25,
+            "sec": 19.1
+          },
+          "niah_multiquery": {
+            "acc": 81.0,
+            "n": 25,
+            "sec": 17.8
+          },
+          "ruler_vt": {
+            "acc": 0.0,
+            "n": 25,
+            "sec": 5.7
+          },
+          "ruler_cwe": {
+            "acc": 16.8,
+            "n": 25,
+            "sec": 22.0
+          },
+          "ruler_fwe": {
+            "acc": 10.67,
+            "n": 25,
+            "sec": 10.5
+          },
+          "ruler_qa_squad": {
+            "acc": 48.33,
+            "n": 25,
+            "sec": 10.8
+          },
+          "ruler_qa_hotpot": {
+            "acc": 32.0,
+            "n": 25,
+            "sec": 33.5
+          },
+          "_avg_niah8": 78.38,
+          "_avg_non5": 21.56,
+          "_avg_13": 56.52
+        },
+        "16k": {
+          "niah_single_1": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 16.9
+          },
+          "niah_single_2": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 21.2
+          },
+          "niah_single_3": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 28.1
+          },
+          "niah_multikey_1": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 23.4
+          },
+          "niah_multikey_2": {
+            "acc": 20.0,
+            "n": 25,
+            "sec": 57.0
+          },
+          "niah_multikey_3": {
+            "acc": 16.0,
+            "n": 25,
+            "sec": 57.1
+          },
+          "niah_multivalue": {
+            "acc": 63.0,
+            "n": 25,
+            "sec": 27.1
+          },
+          "niah_multiquery": {
+            "acc": 61.0,
+            "n": 25,
+            "sec": 25.4
+          },
+          "ruler_vt": {
+            "acc": 39.2,
+            "n": 25,
+            "sec": 19.3
+          },
+          "ruler_cwe": {
+            "acc": 1.2,
+            "n": 25,
+            "sec": 25.6
+          },
+          "ruler_fwe": {
+            "acc": 38.67,
+            "n": 25,
+            "sec": 35.5
+          },
+          "ruler_qa_squad": {
+            "acc": 11.0,
+            "n": 25,
+            "sec": 35.9
+          },
+          "ruler_qa_hotpot": {
+            "acc": 16.0,
+            "n": 25,
+            "sec": 50.8
+          },
+          "_avg_niah8": 70.0,
+          "_avg_non5": 21.21,
+          "_avg_13": 51.24
+        }
+      },
+      "ruler_long": {
+        "32k": {
+          "s1": {
+            "acc": 53.33,
+            "n": 15,
+            "oom": 0,
+            "mean_tok": 31277,
+            "sec": 4.4,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825"
+                ],
+                "gen": "2867825.",
+                "s": 1.0
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "4744854"
+                ],
+                "gen": "4744854.",
+                "s": 1.0
+              }
+            ]
+          },
+          "s2": {
+            "acc": 86.67,
+            "n": 15,
+            "oom": 0,
+            "mean_tok": 33424,
+            "sec": 9.4,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825"
+                ],
+                "gen": "28686.",
+                "s": 0.0
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "4744854"
+                ],
+                "gen": "474babababababababababababababababababababababababababababababababababababababab",
+                "s": 0.0
+              }
+            ]
+          },
+          "mk1": {
+            "acc": 80.0,
+            "n": 15,
+            "oom": 0,
+            "mean_tok": 33199,
+            "sec": 5.9,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825"
+                ],
+                "gen": "2867825.",
+                "s": 1.0
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "1445199"
+                ],
+                "gen": "1445199.",
+                "s": 1.0
+              }
+            ]
+          },
+          "mv": {
+            "acc": 31.67,
+            "n": 15,
+            "oom": 0,
+            "mean_tok": 32883,
+            "sec": 9.2,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825",
+                  "1419610",
+                  "5614226",
+                  "5108603"
+                ],
+                "gen": "2867825.",
+                "s": 0.25
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "8078673",
+                  "1533224",
+                  "1499914",
+                  "2571945"
+                ],
+                "gen": "8078673, 2571945, 8072918673",
+                "s": 0.5
+              }
+            ]
+          },
+          "avg": 62.92
+        }
+      }
+    },
+    "qwen35_0.8b_base": {
+      "repo": "Qwen/Qwen3.5-0.8B-Base",
+      "params_m": 852.99,
+      "capabilities": {
+        "lambada_openai": {
+          "sample_len": 5153.0,
+          "perplexity,none": 11.6439,
+          "perplexity_stderr,none": 0.35692,
+          "acc,none": 0.50961,
+          "acc_stderr,none": 0.00696
+        },
+        "arc_easy": {
+          "sample_len": 2376.0,
+          "acc,none": 0.70202,
+          "acc_stderr,none": 0.00939,
+          "acc_norm,none": 0.67298,
+          "acc_norm_stderr,none": 0.00963
+        },
+        "arc_challenge": {
+          "sample_len": 1172.0,
+          "acc,none": 0.38311,
+          "acc_stderr,none": 0.01421,
+          "acc_norm,none": 0.407,
+          "acc_norm_stderr,none": 0.01436
+        },
+        "piqa": {
+          "sample_len": 1838.0,
+          "acc,none": 0.69967,
+          "acc_stderr,none": 0.0107,
+          "acc_norm,none": 0.71491,
+          "acc_norm_stderr,none": 0.01053
+        },
+        "hellaswag": {
+          "sample_len": 10042.0,
+          "acc,none": 0.41964,
+          "acc_stderr,none": 0.00492,
+          "acc_norm,none": 0.5484,
+          "acc_norm_stderr,none": 0.00497
+        },
+        "winogrande": {
+          "sample_len": 1267.0,
+          "acc,none": 0.60458,
+          "acc_stderr,none": 0.01374
+        },
+        "wikitext": {
+          "sample_len": 62.0,
+          "word_perplexity,none": 21.32083,
+          "byte_perplexity,none": 1.77212,
+          "bits_per_byte,none": 0.82548
+        },
+        "avg_6bm_std": 58.11,
+        "avg_5bm_no_lam": 59.54,
+        "sec": 307.2
+      },
+      "ruler_official": {
+        "4k": {
+          "niah_single_1": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 18.9
+          },
+          "niah_single_2": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 15.3
+          },
+          "niah_single_3": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 28.2
+          },
+          "niah_multikey_1": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 35.5
+          },
+          "niah_multikey_2": {
+            "acc": 92.0,
+            "n": 25,
+            "sec": 13.5
+          },
+          "niah_multikey_3": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 27.1
+          },
+          "niah_multivalue": {
+            "acc": 99.0,
+            "n": 25,
+            "sec": 33.0
+          },
+          "niah_multiquery": {
+            "acc": 95.0,
+            "n": 25,
+            "sec": 24.5
+          },
+          "ruler_vt": {
+            "acc": 82.4,
+            "n": 25,
+            "sec": 14.4
+          },
+          "ruler_cwe": {
+            "acc": 48.0,
+            "n": 25,
+            "sec": 62.1
+          },
+          "ruler_fwe": {
+            "acc": 81.33,
+            "n": 25,
+            "sec": 22.8
+          },
+          "ruler_qa_squad": {
+            "acc": 61.67,
+            "n": 25,
+            "sec": 22.3
+          },
+          "ruler_qa_hotpot": {
+            "acc": 44.0,
+            "n": 25,
+            "sec": 32.2
+          },
+          "_avg_niah8": 98.25,
+          "_avg_non5": 63.48,
+          "_avg_13": 84.88
+        },
+        "16k": {
+          "niah_single_1": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 46.2
+          },
+          "niah_single_2": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 56.6
+          },
+          "niah_single_3": {
+            "acc": 100.0,
+            "n": 25,
+            "sec": 73.8
+          },
+          "niah_multikey_1": {
+            "acc": 96.0,
+            "n": 25,
+            "sec": 69.0
+          },
+          "niah_multikey_2": {
+            "acc": 76.0,
+            "n": 25,
+            "sec": 45.9
+          },
+          "niah_multikey_3": {
+            "acc": 72.0,
+            "n": 25,
+            "sec": 62.9
+          },
+          "niah_multivalue": {
+            "acc": 95.0,
+            "n": 25,
+            "sec": 129.0
+          },
+          "niah_multiquery": {
+            "acc": 95.0,
+            "n": 25,
+            "sec": 70.8
+          },
+          "ruler_vt": {
+            "acc": 72.8,
+            "n": 25,
+            "sec": 54.1
+          },
+          "ruler_cwe": {
+            "acc": 16.8,
+            "n": 25,
+            "sec": 127.5
+          },
+          "_avg_niah8": 91.75,
+          "ruler_fwe": {
+            "acc": 89.33,
+            "n": 25,
+            "sec": 73.9
+          },
+          "ruler_qa_squad": {
+            "acc": 36.33,
+            "n": 25,
+            "sec": 58.8
+          },
+          "ruler_qa_hotpot": {
+            "acc": 32.0,
+            "n": 25,
+            "sec": 69.0
+          },
+          "_avg_non5": 49.45,
+          "_avg_13": 75.48
+        }
+      },
+      "ruler_long": {
+        "32k": {
+          "s1": {
+            "acc": 100.0,
+            "n": 15,
+            "oom": 0,
+            "mean_tok": 32581,
+            "sec": 64.6,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825"
+                ],
+                "gen": "2867825.",
+                "s": 1.0
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "4744854"
+                ],
+                "gen": "4744854.",
+                "s": 1.0
+              }
+            ]
+          },
+          "s2": {
+            "acc": 100.0,
+            "n": 15,
+            "oom": 0,
+            "mean_tok": 33083,
+            "sec": 67.3,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825"
+                ],
+                "gen": "2867825.",
+                "s": 1.0
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "4744854"
+                ],
+                "gen": "4744854.",
+                "s": 1.0
+              }
+            ]
+          },
+          "mk1": {
+            "acc": 93.33,
+            "n": 15,
+            "oom": 0,
+            "mean_tok": 32868,
+            "sec": 78.0,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825"
+                ],
+                "gen": "2867825.",
+                "s": 1.0
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "1445199"
+                ],
+                "gen": "1445199.",
+                "s": 1.0
+              }
+            ]
+          },
+          "mv": {
+            "acc": 76.67,
+            "n": 15,
+            "oom": 0,
+            "mean_tok": 32555,
+            "sec": 98.4,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825",
+                  "1419610",
+                  "5614226",
+                  "5108603"
+                ],
+                "gen": ": 2867825, 5108603, 1419610, 5614226, 1419610, 5108603, 1419610,",
+                "s": 1.0
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "8078673",
+                  "1533224",
+                  "1499914",
+                  "2571945"
+                ],
+                "gen": ": 1499914, 1533224, 2571945, 8078673, and 8078673.",
+                "s": 1.0
+              }
+            ]
+          },
+          "avg": 92.5
+        },
+        "64k": {
+          "s1": {
+            "acc": 100.0,
+            "n": 10,
+            "oom": 0,
+            "mean_tok": 65080,
+            "sec": 81.3,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825"
+                ],
+                "gen": "2867825.",
+                "s": 1.0
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "4744854"
+                ],
+                "gen": "4744854.",
+                "s": 1.0
+              }
+            ]
+          },
+          "s2": {
+            "acc": 100.0,
+            "n": 10,
+            "oom": 0,
+            "mean_tok": 65550,
+            "sec": 91.1,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825"
+                ],
+                "gen": "2867825.",
+                "s": 1.0
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "4744854"
+                ],
+                "gen": "4744854.",
+                "s": 1.0
+              }
+            ]
+          },
+          "mk1": {
+            "acc": 90.0,
+            "n": 10,
+            "oom": 0,
+            "mean_tok": 65616,
+            "sec": 98.4,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825"
+                ],
+                "gen": "2867825.\n\n**Answer:** 2867825",
+                "s": 1.0
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "1445199"
+                ],
+                "gen": "1445199.\n\n\n### Explanation:\nThe text states: \"The stock of a company that doesn'",
+                "s": 1.0
+              }
+            ]
+          },
+          "mv": {
+            "acc": 80.56,
+            "n": 9,
+            "oom": 0,
+            "mean_tok": 65621,
+            "sec": 94.1,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825",
+                  "1419610",
+                  "5614226",
+                  "5108603"
+                ],
+                "gen": ": 5614226, 1419610, 1419610, 5108603, 2867825, 2867825, 2867825,",
+                "s": 1.0
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "8078673",
+                  "1533224",
+                  "1499914",
+                  "2571945"
+                ],
+                "gen": ": 1533224, 1533224, 1533224, 1533224, 1533224, 1533224, 1533224,",
+                "s": 0.25
+              }
+            ]
+          },
+          "avg": 92.64
+        },
+        "128k": {
+          "s1": {
+            "acc": 100.0,
+            "n": 10,
+            "oom": 0,
+            "mean_tok": 130705,
+            "sec": 162.3,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825"
+                ],
+                "gen": "2867825.",
+                "s": 1.0
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "4744854"
+                ],
+                "gen": "4744854.",
+                "s": 1.0
+              }
+            ]
+          },
+          "s2": {
+            "acc": 100.0,
+            "n": 10,
+            "oom": 0,
+            "mean_tok": 131571,
+            "sec": 162.9,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825"
+                ],
+                "gen": "2867825.",
+                "s": 1.0
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "4744854"
+                ],
+                "gen": "4744854.",
+                "s": 1.0
+              }
+            ]
+          },
+          "mk1": {
+            "acc": 50.0,
+            "n": 4,
+            "oom": 0,
+            "mean_tok": 131638,
+            "sec": 65.6,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825"
+                ],
+                "gen": "2867825.",
+                "s": 1.0
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "1445199"
+                ],
+                "gen": "4903402.",
+                "s": 0.0
+              }
+            ]
+          },
+          "mv": {
+            "acc": 87.5,
+            "n": 4,
+            "oom": 0,
+            "mean_tok": 131641,
+            "sec": 79.1,
+            "examples": [
+              {
+                "idx": 0,
+                "exp": [
+                  "2867825",
+                  "1419610",
+                  "5614226",
+                  "5108603"
+                ],
+                "gen": ": 5614226, 1419610, 5108603, 5108603, 5108603, 5108603, 5108603,",
+                "s": 0.75
+              },
+              {
+                "idx": 1,
+                "exp": [
+                  "8078673",
+                  "1533224",
+                  "1499914",
+                  "2571945"
+                ],
+                "gen": ": 1499914, 1533224, 2571945, 8078673, 2571945, 8078673, 2571945,",
+                "s": 1.0
+              }
+            ]
+          },
+          "avg": 84.38
+        }
+      }
+    }
+  },
+  "total_min": 68.01
+}

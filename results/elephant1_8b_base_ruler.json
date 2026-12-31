@@ -1,0 +1,148 @@
+{
+  "model": "Elephant-1-8B-Base (pre-SFT)",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "n": 25,
+  "ruler_official": {
+    "4k": {
+      "niah_single_1": {
+        "acc": 96.0,
+        "n": 25,
+        "sec": 19.5
+      },
+      "niah_single_2": {
+        "acc": 80.0,
+        "n": 25,
+        "sec": 12.6
+      },
+      "niah_single_3": {
+        "acc": 28.0,
+        "n": 25,
+        "sec": 9.7
+      },
+      "niah_multikey_1": {
+        "acc": 40.0,
+        "n": 25,
+        "sec": 9.7
+      },
+      "niah_multikey_2": {
+        "acc": 0.0,
+        "n": 25,
+        "sec": 9.9
+      },
+      "niah_multikey_3": {
+        "acc": 0.0,
+        "n": 25,
+        "sec": 8.8
+      },
+      "niah_multivalue": {
+        "acc": 21.0,
+        "n": 25,
+        "sec": 9.9
+      },
+      "niah_multiquery": {
+        "acc": 18.0,
+        "n": 25,
+        "sec": 9.8
+      },
+      "ruler_vt": {
+        "acc": 0.0,
+        "n": 25,
+        "sec": 5.2
+      },
+      "ruler_cwe": {
+        "acc": 22.4,
+        "n": 25,
+        "sec": 9.5
+      },
+      "ruler_fwe": {
+        "acc": 9.33,
+        "n": 25,
+        "sec": 9.0
+      },
+      "ruler_qa_squad": {
+        "acc": 6.67,
+        "n": 25,
+        "sec": 5.1
+      },
+      "ruler_qa_hotpot": {
+        "acc": 12.0,
+        "n": 25,
+        "sec": 20.8
+      },
+      "_avg_niah8": 35.38,
+      "_avg_non5": 10.08,
+      "_avg_13": 25.65
+    },
+    "16k": {
+      "niah_single_1": {
+        "acc": 80.0,
+        "n": 25,
+        "sec": 19.2
+      },
+      "niah_single_2": {
+        "acc": 84.0,
+        "n": 25,
+        "sec": 26.5
+      },
+      "niah_single_3": {
+        "acc": 16.0,
+        "n": 25,
+        "sec": 24.9
+      },
+      "niah_multikey_1": {
+        "acc": 52.0,
+        "n": 25,
+        "sec": 24.2
+      },
+      "niah_multikey_2": {
+        "acc": 0.0,
+        "n": 25,
+        "sec": 20.4
+      },
+      "niah_multikey_3": {
+        "acc": 0.0,
+        "n": 25,
+        "sec": 17.8
+      },
+      "niah_multivalue": {
+        "acc": 14.0,
+        "n": 25,
+        "sec": 23.8
+      },
+      "niah_multiquery": {
+        "acc": 13.0,
+        "n": 25,
+        "sec": 24.2
+      },
+      "ruler_vt": {
+        "acc": 0.0,
+        "n": 25,
+        "sec": 16.3
+      },
+      "ruler_cwe": {
+        "acc": 5.6,
+        "n": 25,
+        "sec": 21.4
+      },
+      "ruler_fwe": {
+        "acc": 1.33,
+        "n": 25,
+        "sec": 25.1
+      },
+      "ruler_qa_squad": {
+        "acc": 4.0,
+        "n": 25,
+        "sec": 18.6
+      },
+      "ruler_qa_hotpot": {
+        "acc": 16.0,
+        "n": 25,
+        "sec": 37.6
+      },
+      "_avg_niah8": 32.38,
+      "_avg_non5": 5.39,
+      "_avg_13": 21.99
+    }
+  },
+  "total_min": 8.74
+}

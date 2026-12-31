@@ -1,0 +1,12 @@
+# Large binary weights & ONNX artifacts are hosted on Hugging Face Hub (GitHub 100 MB limit)
+hf_model/model.safetensors
+hf_model/onnx/
+demo_web/onnx
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*.pt
+*.bin

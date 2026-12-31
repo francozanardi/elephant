@@ -1,0 +1,67 @@
+{
+  "transformers_version": "5.27.1",
+  "architectures": [
+    "ElephantForCausalLM"
+  ],
+  "output_hidden_states": false,
+  "return_dict": true,
+  "dtype": null,
+  "chunk_size_feed_forward": 0,
+  "is_encoder_decoder": false,
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1"
+  },
+  "label2id": {
+    "LABEL_0": 0,
+    "LABEL_1": 1
+  },
+  "problem_type": null,
+  "_name_or_path": "",
+  "tie_word_embeddings": true,
+  "bos_token_id": 50256,
+  "eos_token_id": 50256,
+  "pad_token_id": 50256,
+  "vocab_size": 50257,
+  "hidden_size": 768,
+  "num_hidden_layers": 12,
+  "num_attention_heads": 6,
+  "head_dim": 128,
+  "swa_num_kv_heads": 2,
+  "global_num_kv_heads": 1,
+  "q_mlp_hidden_size": 384,
+  "swa_window": 256,
+  "mc_window": 4,
+  "layer_layout": [
+    "SW",
+    "MC",
+    "SW",
+    "MLP",
+    "SW",
+    "MC",
+    "GL_WA",
+    "MLP",
+    "GL_RA",
+    "SW",
+    "SW",
+    "GL_RA"
+  ],
+  "sw_intermediate_size": 2136,
+  "mc_intermediate_size": 2048,
+  "mlp_intermediate_size": 2784,
+  "gl_write_intermediate_size": 2224,
+  "gl_read_intermediate_size": 2312,
+  "rope_theta": 10000.0,
+  "rms_norm_eps": 1e-06,
+  "max_position_embeddings": 1048576,
+  "hype_beta": 0.3,
+  "hype_base_len": 16384,
+  "hype_enable_above": 32768,
+  "model_type": "elephant",
+  "output_attentions": false,
+  "auto_map": {
+    "AutoConfig": "configuration_elephant.ElephantConfig",
+    "AutoModelForCausalLM": "modeling_elephant.ElephantForCausalLM"
+  },
+  "torch_dtype": "bfloat16"
+}

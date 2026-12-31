@@ -1,0 +1,192 @@
+# Elephant-1: A 123M Language Model with a 1M-Token Context Window, 100% Single-NIAH (88.1% 4-NIAH), and 512 Bytes of KV Cache per Token
+
+*Trained from scratch on **8 billion tokens** — **513.1 MiB** total KV cache at **1,048,576 tokens**.*  
+**[GitHub](https://github.com/francozanardi/elephant)** · **[Hugging Face Weights (`safetensors` + `ONNX`)](https://huggingface.co/francozanardi/elephant-1-123m)** · **[Live Browser Demo (WebGPU / CPU)](https://francozanardi.github.io/elephant/)**
+
+---
+
+## Why We Built Elephant-1
+
+Long-context inference is usually a memory wall before it is a compute wall. At `1,048,576` (`1M`) tokens in `bf16`, even sub-1B models require gigabytes of KV cache:
+
+- **Llama-3.2-1B** (`16L`, `8×64` GQA): **`32 GiB`** KV cache at `1M` tokens
+- **SmolLM2-135M** (`30L`, `3×64` GQA): **`22.5 GiB`** KV cache at `1M` tokens *(native limit `8k`)*
+- **LFM2.5-350M** (`6` GQA layers, `8×64`) & **Qwen3.5-0.8B** (`6` full-attn layers, `2×256`): **`12 GiB`** KV cache at `1M` tokens *(native limits `32k` / `262k`)*
+- **Elephant-1 (`123.5M`)**: **`512 bytes/token` → `513.1 MiB` total KV cache at `1,048,576` tokens** (`24×–64×` smaller)
+
+We asked a simple question under an independent lab budget: **if you push cross-layer KV sharing to a single `1×128` global KV head (`512 bytes/token`) from day one, how far can a `123M` model trained on only `8B` tokens sustain long-context retrieval and structured extraction?**
+
+This post reports what we built, where the architecture competes with or outperforms models `3×–7×` larger trained on `250×–4,500×` more tokens, and where `123M / 8B tokens` falls short.
+
+---
+
+## 1. Architecture: Deep KV-Share Hybrid (`512 Bytes/Token` KV Cache)
+
+![Elephant-1 Architecture and 1M KV Cache Footprint](figures/fig1_architecture_kv.png)
+
+Elephant-1 (`123.5M` total params, `~85M` non-embedding, `d=768`, `12` layers, GPT-2 BPE vocab `50,257`) separates **local token mixing** from **long-range memory**:
+
+```text
+L00  SW(256)   6Q / 2x128 RoPE          [O(1) fixed state]
+L01  MC(4)     Causal Conv + SwiGLU     [O(1) fixed state]
+L02  SW(256)   6Q / 2x128 RoPE          [O(1) fixed state]
+L03  MLP       Pure Big-SwiGLU (2784)   [0 KV]
+L04  SW(256)   6Q / 2x128 RoPE          [O(1) fixed state]
+L05  MC(4)     Causal Conv + SwiGLU     [O(1) fixed state]
+L06  GL_WRITE  6Q / 1x128 NoPE -> A     [512 B/tok shared KV]
+L07  MLP       Pure Big-SwiGLU (2784)   [0 KV]
+L08  GL_READ   6Q / 1x128 NoPE <- A     [0 extra KV]
+L09  SW(256)   6Q / 2x128 RoPE          [O(1) fixed state]
+L10  SW(256)   6Q / 2x128 RoPE          [O(1) fixed state]
+L11  GL_READ   6Q / 1x128 NoPE <- A     [0 extra KV]
+```
+
+- **Local layers (`O(1)` or `0` growing KV cache):**
+  - `5 × SW(256)`: Sliding-Window GQA (`6Q / 2×128`, RoPE, `Q-MLP`, per-head sigmoid gate). Fixed `256`-token window → `< 1 MiB` total state regardless of context length.
+  - `2 × MC(4)`: Causal depth-4 local mixing convolution + SwiGLU (`3`-token rolling state).
+  - `2 × MLP`: Pure Big-SwiGLU blocks (`0` attention, `0` KV).
+- **Global Deep KV-Share (`512 bytes/token`):**
+  - Only **one layer (`L06`)** projects keys and values into a single **`1×128` NoPE** KV head (`Slot A`): `1 head × 128 dims × 2 (K,V) × 2 bytes (bf16) = 512 bytes/token`.
+  - Downstream global layers **`L08` and `L11`** read directly from `Slot A` using independent `Q-MLP` query projections (`q = W_q x + W_2 SiLU(W_1 x)`) and per-head output gates — **zero additional KV bytes**.
+- **Length extrapolation (`NoPE + HyPE`):**
+  - The 3 global layers omit rotary embeddings (**NoPE**), avoiding RoPE frequency aliasing beyond training length, while local `SW(256)` layers keep RoPE for local positional structure. To counter attention entropy dilution at extreme lengths, we apply logarithmic query scaling `1 + β * ln(max(1, (t+1) / base_len))` (**HyPE**) on the 3 global layers (`0` extra parameters).
+
+### Related Work & Positioning
+
+Cross-layer KV sharing builds directly on prior work — notably **Cross-Layer Attention (CLA)** (Brandon et al., 2024) and **YOCO** (*You Only Cache Once*, Sun et al., 2024), as well as hybrid RoPE/NoPE length extrapolation (Kazemnejad et al., 2023; HypeNet, 2026). Our focus here is pushing cross-layer sharing to an extreme budget — a **single `1×128` global KV head (`512 B/tok`)** paired with `Q-MLP` readers inside a `123.5M` hybrid — and testing whether retrieval holds up to `1,048,576` tokens under an `8B`-token budget.
+
+### Transfer Ablation on Other Hybrid Backbones (`500M` Tokens)
+
+Before scaling Elephant-1, we ran parameter-matched (`~123M`, `500M` tokens at `T=1024`, identical data and hyperparameters) ablations injecting the same `1×128` Deep KV-Share (`512 B/tok`) into two other hybrid backbones — a convolution+GQA hybrid (`LFM3-12L`) and a Gated DeltaNet+GQA hybrid (`Qwen3.5-12L`):
+
+- **On `LFM3-12L` (`2,304 → 512 B/tok`, `4.5×` smaller KV):** FineWeb val PPL improved slightly (`31.05 → 30.76`), WikiText-2 PPL improved (`49.98 → 49.31`), and LAMBADA PPL dropped by `16.6%`.
+- **On `Qwen3.5-12L` (`2,304 → 512 B/tok`, `4.5×` smaller KV):** FineWeb val PPL improved (`30.85 → 30.60`) and WikiText-2 PPL improved (`51.24 → 48.58`).
+
+In these controlled `500M`-token runs, compressing the global layers into a single shared `1×128` KV head cut KV memory by `4.5×` without hurting standard language modeling perplexity.
+
+---
+
+## 2. Training on `8B` Tokens
+
+Everything was trained from scratch on cloud GPUs (`H100`/`H200`) on a small independent budget:
+
+1. **Multi-domain Pre-training (`8.0B` tokens, WSD schedule):**
+   - `2.5B` FineWeb-Edu (`T=1024`) → `0.4B` progressive long-context extension (`PG-19` + long Wikipedia, `T=16k → 64k`) → `2.5B` multi-domain (`FineWeb-Edu`, Wikipedia EN, `Cosmopedia-v2`, `FineMath-4plus`, `UltraChat`) → `2.6B` `DCLM` + code + structured JSON + `16k` cooldown.
+   - For reference: `SmolLM2-135M` trains on `2T` tokens (`250×`), `LFM2.5-350M` on `28T` (`3,500×`), and `Qwen3.5-0.8B` on `>36T` (`>4,500×`).
+2. **Unified Post-Training SFT (`~150M` tokens, `0%` RULER templates):**
+   - Mix of general QA/extractive tasks, synthetic key-value/table/CSV/JSON retrieval, Doc→JSON with schemas, and `30%` pre-training replay to prevent catastrophic forgetting.
+   - **Onset Reweighting (`6×`) + Hard-Distractor Unlikelihood (`UL`):** Standard cross-entropy dilutes the gradient on the first answer token across long formatting spans. Upweighting answer-onset tokens `6×` and adding a lightweight unlikelihood penalty on distractor values inside the context sharpened discriminative `Q·K` retrieval. The SFT mix explicitly trained on synthetic high-entropy key retrieval (`hex24`, `SHA`-style hashes, and `SKU` codes), never on the UUID format or RULER prompt templates (though incidental UUIDs can appear in general web/code pre-training data), reaching **`96% @ 4k` and `88% @ 16k`** on `niah_multikey_3` (UUID→UUID among ~250 distractors).
+3. **Small-Scale RL Note (`GRPO` on MRCR v2):**
+   - On a separate experimental branch (not merged into the released checkpoint), we ran a small-scale SFT + GRPO test using synthetic multi-turn dialogues (`0%` `openai/mrcr` data, built from `UltraChat`/`SQuAD`/`HotpotQA`) evaluated on `210` official `openai/mrcr` samples (`0.0% → 10.75%` after SFT → `11.36%` after GRPO — the `+0.61 pp` RL delta is within noise, and we paused that branch due to budget constraints).
+
+---
+
+## 3. Extrapolation from `4k` to `1,048,576` (`1M`) Tokens
+
+![4-Task RULER NIAH Average from 4k to 1M Tokens](figures/fig2_extrapolation_1m.png)
+
+To be explicit: the **`100.0%` @ `1M`** figure refers to **`niah_single_1`** (`20/20` exact needle recovery at `1,048,204` tokens). Below is the complete 4-task official NVIDIA RULER breakdown (`s1`, `s2`, `mk1`, `mv`) from `4k` to `1,048,576` tokens. All runs up to `32k` use `β = 0`; every length from `64k` through `1,048,576` tokens uses the exact same fixed `HyPE` configuration (`β = 0.30`, `base_len = 16,384`, the default in `modeling_elephant.py`):
+
+| Context Length | `N`/task | `niah_single_1` | `niah_single_2` | `niah_multikey_1` | `niah_multivalue` | **4-NIAH Avg** | **Measured KV** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **`4k`** | 100 | 100.0% | 100.0% | 94.0% | 64.75% | **89.69%** | 2.0 MiB |
+| **`16k`** | 100 | 100.0% | 100.0% | 97.0% | 61.50% | **89.63%** | 8.0 MiB |
+| **`32k`** | 50 | 96.0% | 94.0% | 90.0% | 57.00% | **84.25%** | 16.0 MiB |
+| **`64k`** *(max train)* | 50 | 94.0% | 94.0% | 94.0% | 59.50% | **85.38%** | 32.0 MiB |
+| **`128k`** | 50 | 94.0% | 98.0% | 92.0% | 62.50% | **86.62%** | 64.0 MiB |
+| **`256k`** | 30 | 96.7% | 96.7% | 100.0% | 63.33% | **89.17%** | 128.0 MiB |
+| **`512k`** | 20 | 100.0% | 95.0% | 95.0% | 61.25% | **87.81%** | 256.0 MiB |
+| **`1,048,576 (1M)`** | **20** | **100.0%** | **95.0%** | **95.0%** | **62.50%** | **88.12%** | **513.1 MiB** |
+
+From `4k` to `1,048,576` tokens (`256×` context expansion, `16×` beyond our `64k` max training length), Elephant-1's 4-NIAH average drops by only **`1.57 pp`** (`89.69% → 88.12%`).
+
+---
+
+## 4. Official NVIDIA RULER (`13/13`) vs. 2025/2026 Small Models
+
+Single-needle retrieval is only a partial test of long-context behavior, so we also evaluated the full 13-task official NVIDIA RULER suite alongside **`SmolLM2-135M`** (`2T` tok), **`LiquidAI/LFM2.5-350M`** (`28T` tok), and **`Qwen/Qwen3.5-0.8B-Base`** (`>36T` tok) using the **same `lm-eval 0.4.13` harness and identical English prompts**.
+
+**Important fairness notes:**
+1. **`Base` vs. `SFT` models:** `SmolLM2-135M` and `Qwen3.5-0.8B-Base` are **base** checkpoints (we chose `Qwen3.5-0.8B-Base` rather than chat so raw RULER completion prompts wouldn't trigger `<think>` tags), whereas **Elephant-1** and **`LFM2.5-350M`** have undergone post-training SFT. To show the exact effect of post-training, the table includes our own **Elephant-1 `8B Base`** (pre-SFT): even before SFT, the single shared KV head already retrieves single needles (`96%` `s1 @ 4k`, `80–84%` `s1/s2 @ 16k`), while clean SFT + Onset/UL lifts full `13/13` RULER from **`25.65% → 63.75%`** (`@4k`) and **`21.99% → 61.84%`** (`@16k`).
+2. **Sample sizes:** Elephant-1 was evaluated at `N=100` per task (`@4k/@16k`), while `Elephant-1 8B Base` and the three OSS baselines were run at `N=25` per task at `@4k/@16k` (`N=15` at `32k`, `N=10` at `64k/128k` for Qwen); small gaps (`1–3 pp`) are within sampling noise.
+
+![Official RULER Comparison vs OSS Small Models](figures/fig3_ruler_comparison.png)
+
+| RULER Task (`lm-eval 0.4.13`) | **Elephant-1** (`123.5M`, SFT) | `Elephant-1 8B Base` *(pre-SFT)* | `SmolLM2-135M` (`134.5M`, Base) | `LFM2.5-350M` (`354.5M`, SFT) | `Qwen3.5-0.8B-Base` (`853M`, Base) |
+|---|---:|---:|---:|---:|---:|
+| **`@4k` 8-NIAH Avg** | **86.84%** | 35.38% | 49.38% | 78.38% | **98.25%** |
+| **`@4k` Non-NIAH (5) Avg** | **26.81%** | 10.08% | 22.04% | 21.56% | **63.48%** |
+| **`@4k` Full 13/13 Total** | **63.75%** | 25.65% | 38.86% | 56.52% | **84.88%** |
+| **`@16k` 8-NIAH Avg** | **85.12%** | 32.38% | *(OOC >8k)* | 70.00% | **91.75%** |
+| ↳ `@16k` `mk1 / mk2 / mk3` | 97 / 79 / **88%** | 52 / 0 / 0% | *(OOC)* | 100 / 20 / 16% | 96 / 76 / 72% |
+| **`@16k` Non-NIAH (5) Avg** | **24.59%** | 5.39% | *(OOC)* | 21.21% | **49.45%** |
+| **`@16k` Full 13/13 Total** | **61.84%** | 21.99% | *(OOC)* | 51.24% | **75.48%** |
+| **`@32k` 4-NIAH (`s1,s2,mk1,mv`)** | **84.25%** | — | *(OOC)* | 62.92% | **92.50%** |
+| **`@64k` 4-NIAH** | **85.38%** | — | *(OOC)* | *(OOC >32k)* | **92.64%** |
+| **`@128k` 4-NIAH** | **86.62%** | — | *(OOC)* | *(OOC >32k)* | 84.38% |
+| **`@256k / @512k / @1M` 4-NIAH** | **89.2 / 87.8 / 88.1%** | — | *(OOC)* | *(OOC)* | *(>262k OOC)* |
+
+**Key takeaways:**
+1. **Same weight class (`123M–135M`):** Elephant-1 (`8B` tok, SFT) outperforms `SmolLM2-135M` (`2T` tok, Base) by **`+24.9 pp`** on RULER `@4k` (`63.75%` vs `38.86%`), and extends `128×` farther (`1M` vs `8k`).
+2. **Vs. `LFM2.5-350M` (`2.9×` larger, `28T` tok, also post-trained):** While `LFM2.5-350M` edges slightly ahead on the 4-NIAH subset at `4k` (`91.5%` vs `89.7%`) and `16k` (`90.8%` vs `89.6%`), Elephant-1 outperforms it cleanly on the **full `13/13` RULER average** (`@4k: 63.75% vs 56.52%`, `@16k: 61.84% vs 51.24%`), on **8-NIAH** (`@4k: +8.5 pp`, `@16k: +15.1 pp`), and on **`32k` 4-NIAH** (`84.25%` vs `62.92%`).
+3. **Vs. `Qwen3.5-0.8B-Base` (`6.9×` larger, `>36T` tok):** Qwen leads strongly on short reasoning (`@4k: 84.9%`, `@16k: 75.5%`). At `16k`, Elephant-1 statistically ties Qwen on `mk1` (`97%` vs `96%`) and `mk2` (`79%` vs `76%`), beats it clearly on **`mk3` (UUID→UUID: `88%` vs `72%`)**, and stays competitive through `128k` (`86.6%` vs `84.4%`) before extrapolating to `1M`.
+
+---
+
+## 5. Beyond Synthetic NIAH: Real-World Long-Context `Doc → JSON` Extraction
+
+To test whether this retrieval behavior transfers to a practical task, we evaluated **structured JSON extraction under arbitrary JSON Schemas** (strict flattened leaf **Field F1**) across two independent testbeds — embedding target documents inside real multi-domain prose distractors up to `128k` tokens:
+
+1. **`LiquidAI/structured-extraction` (`test` split, short → `128k`)**
+2. **A Neutral Out-of-Distribution (`OOD`) Benchmark (`200` `grounding == 1.0` documents across 4 complex schema archetypes — `$defs/$ref`, arrays/tables, typed enums/nulls — `0%` seen by any tested model, including Elephant-1)**
+
+![Doc to JSON Long-Context Crossover](figures/fig4_doc_json_crossover.png)
+*Note: `Qwen3.5-0.8B` (`enable_thinking=False`) and `LFM2.5-350M` were evaluated **without** grammar-constrained decoding (chat markdown fences stripped before parsing). For strict apples-to-apples comparison, compare them against the dashed **Elephant-1 Free** curve; the solid **Elephant-1 + XGrammar** curve shows the additional zero-training gain from schema-constrained decoding.*
+
+**Unconstrained (apples-to-apples) comparison:**
+- **Short documents (`~0.5k` tokens):** Larger trillion-token models lead (`Qwen3.5-0.8B`: `71.4%` LiquidAI / `72.1%` OOD; `LFM2.5-350M`: `59.6%` / `60.2%`; Elephant-1 Free: `63.8%` / `23.6%`).
+- **`8k` tokens:** `LFM2.5-350M` drops sharply (`59.6% → 8.8%` on LiquidAI; `60.2% → 15.0%` on OOD). Unconstrained **Elephant-1 Free** stays flat on LiquidAI (`63.1%`) and ties LFM2.5 on OOD (`15.2%` vs `15.0%`), then beats it cleanly at `32k` (`26.1%` vs `3.7%`).
+- **`64k – 128k` tokens (our strongest unconstrained result):** On **`LiquidAI`**, **Elephant-1 Free** (no grammar constraints!) beats `Qwen3.5-0.8B` by **`+23.0 pp` at `64k` (`49.6%` vs `26.6%`)** and **`+9.3 pp` at `128k` (`34.2%` vs `24.9%`)**.
+
+**With zero-training `XGrammar` constrained decoding on Elephant-1:**
+- On **`LiquidAI`**, Elephant-1 + XGrammar holds **`65.9% @ 32k`**, **`65.2% @ 64k`**, and **`59.7% @ 128k`**.
+- On **Neutral OOD (`0%` seen by any model)**, Elephant-1 + XGrammar closes the gap to statistically **match** unconstrained `Qwen3.5-0.8B` at **`32k` (`40.0%` vs `39.5%`, `N=16`)** and **`64k` (`33.7%` vs `32.1%`, `N=12`)** despite having `6.9×` fewer parameters.
+
+---
+
+## 6. General Language Capabilities & Limitations
+
+For a complete picture of general language modeling capability, here are the `0-shot` scores on standard benchmarks (`lm-eval 0.4.13`, full test sets):
+
+| Model | Params | Pretrain | ARC-E | ARC-C | PIQA | HellaSwag | WinoGrande | LAMBADA | WT2 PPL | **6-BM Avg** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `GPT-2 124M` *(ref)* | 124M | ~10B–40B | ~43.8% | ~22.7% | ~62.5% | ~31.1% | ~51.6% | ~32.5% | — | ~40.7% |
+| `Pythia-160M` *(ref)* | 160M | 300B *(37×)* | 43.2% | 23.1% | 62.1% | 30.2% | 52.6% | 32.7% | — | ~40.6% |
+| **Elephant-1** | **123.5M** | **8B** *(1×)* | **54.0%** | **25.5%** | **62.2%** | **31.8%** | **52.7%** | **28.2%** | **35.61** | **42.42%** |
+| `SmolLM2-135M` | 134.5M | 2T *(250×)* | 64.3% | 29.4% | 68.4% | 43.1% | 52.3% | 42.8% | 25.54 | 50.05% |
+| `LFM2.5-350M` | 354.5M | 28T *(3,500×)* | 60.4% | 34.8% | 65.6% | 43.9% | 54.9% | 27.5% | 1109.1* | 47.84% |
+| `Qwen3.5-0.8B-Base` | 853.0M | >36T *(>4,500×)* | 70.2% | 40.7% | 71.5% | 54.8% | 60.5% | 51.0% | 21.32 | 58.11% |
+
+*\*`LFM2.5-350M` is released as an instruction-tuned checkpoint rather than a base model, which inflates raw continuation perplexity on WikiText-2 and LAMBADA.*
+
+**Current limitations:**
+- At `123.5M` params and `8B` pre-training tokens, Elephant-1 is **not** a general chatbot and is not competitive on world-knowledge or math benchmarks (`MMLU-Pro`, `GPQA`, `GSM8K`) against models trained on `2T–36T` tokens. (Within its compute bracket, it outperforms `GPT-2 124M` and `Pythia-160M` at `37×` fewer tokens, and edges out `SmolLM2-135M` on `WinoGrande`.)
+- On RULER `Non-NIAH` tasks, multi-hop variable tracking (`ruler_vt = 3.0%`) and long-context extractive QA (`14%–22%`) remain weak; our current experiments do not isolate how much of this gap comes from model size, the `8B` pre-training budget, or the single-head global KV bottleneck.
+
+---
+
+## 7. Hardware Footprint & Try It Yourself
+
+Measured on an NVIDIA H100/H200 at **`1,048,576` (`1M`) tokens** (`chunk_size = 16384`, `bf16`):
+- **Total KV cache:** **`513.1 MiB`** (`512 B/tok` global shared slot + `~1.1 MiB` fixed SWA/MC state)
+- **Peak total VRAM** (weights `235.6 MB` + `513.1 MiB` KV + chunk activations/workspace): **`1.65 GB`**
+- **Prefill time for `1M` tokens:** **`16.1–16.5 seconds`** (`~64k tok/s`)
+- **Autoregressive decode at `1M` context:** **`118–128 tok/s`** on H200
+
+You can run Elephant-1 two ways:
+1. **Local / Colab (`1M` tokens in `< 2 GB` VRAM):** `python demo_1m.py --seq-len 1048576` (loads [`francozanardi/elephant-1-123m`](https://huggingface.co/francozanardi/elephant-1-123m) from Hugging Face Hub)
+2. **100% Client-Side in Your Browser ([Live Demo](https://francozanardi.github.io/elephant/)):** Uses `@huggingface/transformers` + `onnxruntime-web` with a **WebGPU / CPU (WASM) selector and automatic WebGPU → CPU fallback**, plus a live `512 B/tok` KV cache meter comparing Elephant-1 against standard Transformers in real time.
+
+---
+
+*Weights (`safetensors` + `ONNX q8/fp16` on [Hugging Face](https://huggingface.co/francozanardi/elephant-1-123m)), code, browser demo, and every raw evaluation JSON ([GitHub](https://github.com/francozanardi/elephant)) are released under **Apache 2.0**.*
