@@ -1,0 +1,313 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "base_repo": "HuggingFaceTB/SmolLM2-135M",
+  "params_m": 134.52,
+  "stage1_v6b_log": [
+    {
+      "step": 25,
+      "tokens_m": 0.97,
+      "ce": 0.7936,
+      "ul": 0.0545,
+      "rep": 2.2654,
+      "tok_s": 80458,
+      "min": 0.2
+    },
+    {
+      "step": 500,
+      "tokens_m": 19.59,
+      "ce": 0.5199,
+      "ul": 0.0128,
+      "rep": 2.4,
+      "tok_s": 130962,
+      "min": 2.49
+    },
+    {
+      "step": 1000,
+      "tokens_m": 39.21,
+      "ce": 0.3699,
+      "ul": 0.0098,
+      "rep": 2.3861,
+      "tok_s": 133382,
+      "min": 4.9
+    },
+    {
+      "step": 1500,
+      "tokens_m": 58.81,
+      "ce": 0.3102,
+      "ul": 0.0089,
+      "rep": 2.3652,
+      "tok_s": 134113,
+      "min": 7.31
+    },
+    {
+      "step": 2000,
+      "tokens_m": 78.54,
+      "ce": 0.3254,
+      "ul": 0.0098,
+      "rep": 2.3801,
+      "tok_s": 134901,
+      "min": 9.7
+    },
+    {
+      "step": 2500,
+      "tokens_m": 98.14,
+      "ce": 0.3113,
+      "ul": 0.0077,
+      "rep": 2.3796,
+      "tok_s": 135073,
+      "min": 12.11
+    },
+    {
+      "step": 3000,
+      "tokens_m": 117.73,
+      "ce": 0.3078,
+      "ul": 0.0064,
+      "rep": 2.3843,
+      "tok_s": 134835,
+      "min": 14.55
+    },
+    {
+      "step": 3500,
+      "tokens_m": 137.35,
+      "ce": 0.2873,
+      "ul": 0.0072,
+      "rep": 2.3712,
+      "tok_s": 134820,
+      "min": 16.98
+    },
+    {
+      "step": 3800,
+      "tokens_m": 149.15,
+      "ce": 0.2952,
+      "ul": 0.0096,
+      "rep": 2.3836,
+      "tok_s": 134198,
+      "min": 18.52
+    }
+  ],
+  "stage2_v6d_log": [
+    {
+      "step": 25,
+      "tokens_m": 1.0,
+      "ce": 0.3163,
+      "ul": 0.0031,
+      "rep": 2.4042,
+      "tok_s": 134290,
+      "min": 0.12
+    },
+    {
+      "step": 200,
+      "tokens_m": 8.03,
+      "ce": 0.3278,
+      "ul": 0.0035,
+      "rep": 2.3759,
+      "tok_s": 135859,
+      "min": 0.99
+    },
+    {
+      "step": 400,
+      "tokens_m": 16.08,
+      "ce": 0.3086,
+      "ul": 0.0035,
+      "rep": 2.3856,
+      "tok_s": 136594,
+      "min": 1.96
+    },
+    {
+      "step": 600,
+      "tokens_m": 24.11,
+      "ce": 0.2901,
+      "ul": 0.0032,
+      "rep": 2.3916,
+      "tok_s": 136897,
+      "min": 2.94
+    }
+  ],
+  "ruler_official": {
+    "4k": {
+      "niah_single_1": {
+        "acc": 100.0,
+        "n": 100,
+        "sec": 19.9
+      },
+      "niah_single_2": {
+        "acc": 100.0,
+        "n": 100,
+        "sec": 26.4
+      },
+      "niah_single_3": {
+        "acc": 98.0,
+        "n": 100,
+        "sec": 12.7
+      },
+      "niah_multikey_1": {
+        "acc": 91.0,
+        "n": 100,
+        "sec": 32.8
+      },
+      "niah_multikey_2": {
+        "acc": 51.0,
+        "n": 100,
+        "sec": 7.0
+      },
+      "niah_multikey_3": {
+        "acc": 18.0,
+        "n": 100,
+        "sec": 16.2
+      },
+      "niah_multivalue": {
+        "acc": 81.75,
+        "n": 100,
+        "sec": 30.5
+      },
+      "niah_multiquery": {
+        "acc": 70.25,
+        "n": 100,
+        "sec": 25.1
+      },
+      "ruler_vt": {
+        "acc": 13.8,
+        "n": 100,
+        "sec": 12.5
+      },
+      "ruler_cwe": {
+        "acc": 8.2,
+        "n": 100,
+        "sec": 28.6
+      },
+      "ruler_fwe": {
+        "acc": 45.67,
+        "n": 100,
+        "sec": 12.1
+      },
+      "ruler_qa_squad": {
+        "acc": 37.42,
+        "n": 100,
+        "sec": 11.2
+      },
+      "ruler_qa_hotpot": {
+        "acc": 24.0,
+        "n": 100,
+        "sec": 23.2
+      },
+      "_avg_niah8": 76.25,
+      "_avg_non5": 25.82,
+      "_avg_13": 56.85
+    },
+    "8k": {
+      "niah_single_1": {
+        "acc": 100.0,
+        "n": 50,
+        "sec": 10.4
+      },
+      "niah_single_2": {
+        "acc": 98.0,
+        "n": 50,
+        "sec": 23.1
+      },
+      "niah_multikey_1": {
+        "acc": 78.0,
+        "n": 50,
+        "sec": 17.2
+      },
+      "niah_multivalue": {
+        "acc": 66.5,
+        "n": 50,
+        "sec": 43.0
+      },
+      "_avg_4niah": 85.62
+    },
+    "16k": {
+      "niah_single_1": {
+        "acc": 0.0,
+        "n": 25,
+        "sec": 48.4
+      },
+      "niah_single_2": {
+        "acc": 0.0,
+        "n": 25,
+        "sec": 51.4
+      },
+      "niah_multikey_1": {
+        "acc": 0.0,
+        "n": 25,
+        "sec": 44.9
+      },
+      "niah_multivalue": {
+        "acc": 0.0,
+        "n": 25,
+        "sec": 34.8
+      },
+      "_avg_4niah": 0.0
+    }
+  },
+  "doc_json_eval": {
+    "liquid_test_en": {
+      "n": 253,
+      "valid_json_pct": 92.49,
+      "keys_exact_pct": 89.33,
+      "field_f1_pct": 60.13,
+      "exact_obj_pct": 3.16,
+      "sec": 175.0
+    },
+    "liquid_test_8k": {
+      "n": 50,
+      "valid_json_pct": 92.0,
+      "keys_exact_pct": 86.0,
+      "field_f1_pct": 47.25,
+      "exact_obj_pct": 2.0,
+      "sec": 84.8
+    }
+  },
+  "capabilities": {
+    "lambada_openai": {
+      "sample_len": 5153.0,
+      "perplexity,none": 19.20551,
+      "perplexity_stderr,none": 0.64195,
+      "acc,none": 0.425,
+      "acc_stderr,none": 0.00689
+    },
+    "arc_easy": {
+      "sample_len": 2376.0,
+      "acc,none": 0.65699,
+      "acc_stderr,none": 0.00974,
+      "acc_norm,none": 0.6431,
+      "acc_norm_stderr,none": 0.00983
+    },
+    "arc_challenge": {
+      "sample_len": 1172.0,
+      "acc,none": 0.27986,
+      "acc_stderr,none": 0.01312,
+      "acc_norm,none": 0.29608,
+      "acc_norm_stderr,none": 0.01334
+    },
+    "piqa": {
+      "sample_len": 1838.0,
+      "acc,none": 0.67519,
+      "acc_stderr,none": 0.01093,
+      "acc_norm,none": 0.68063,
+      "acc_norm_stderr,none": 0.01088
+    },
+    "hellaswag": {
+      "sample_len": 10042.0,
+      "acc,none": 0.356,
+      "acc_stderr,none": 0.00478,
+      "acc_norm,none": 0.43627,
+      "acc_norm_stderr,none": 0.00495
+    },
+    "winogrande": {
+      "sample_len": 1267.0,
+      "acc,none": 0.52407,
+      "acc_stderr,none": 0.01404
+    },
+    "wikitext": {
+      "sample_len": 62.0,
+      "word_perplexity,none": 26.02859,
+      "byte_perplexity,none": 1.83949,
+      "bits_per_byte,none": 0.8793
+    },
+    "avg_6bm_std": 50.32,
+    "sec": 129.9
+  },
+  "total_min": 41.64
+}

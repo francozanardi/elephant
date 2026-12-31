@@ -127,9 +127,32 @@ Single-needle retrieval is only a partial test of long-context behavior, so we a
 | **`@256k / @512k / @1M` 4-NIAH** | **89.2 / 87.8 / 88.1%** | — | *(OOC)* | *(OOC)* | *(>262k OOC)* |
 
 **Key takeaways:**
-1. **Same weight class (`123M–135M`):** Elephant-1 (`8B` tok, SFT) outperforms `SmolLM2-135M` (`2T` tok, Base) by **`+24.9 pp`** on RULER `@4k` (`63.75%` vs `38.86%`), and extends `128×` farther (`1M` vs `8k`).
-2. **Vs. `LFM2.5-350M` (`2.9×` larger, `28T` tok, also post-trained):** While `LFM2.5-350M` edges slightly ahead on the 4-NIAH subset at `4k` (`91.5%` vs `89.7%`) and `16k` (`90.8%` vs `89.6%`), Elephant-1 outperforms it cleanly on the **full `13/13` RULER average** (`@4k: 63.75% vs 56.52%`, `@16k: 61.84% vs 51.24%`), on **8-NIAH** (`@4k: +8.5 pp`, `@16k: +15.1 pp`), and on **`32k` 4-NIAH** (`84.25%` vs `62.92%`).
-3. **Vs. `Qwen3.5-0.8B-Base` (`6.9×` larger, `>36T` tok):** Qwen leads strongly on short reasoning (`@4k: 84.9%`, `@16k: 75.5%`). At `16k`, Elephant-1 statistically ties Qwen on `mk1` (`97%` vs `96%`) and `mk2` (`79%` vs `76%`), beats it clearly on **`mk3` (UUID→UUID: `88%` vs `72%`)**, and stays competitive through `128k` (`86.6%` vs `84.4%`) before extrapolating to `1M`.
+1. **Same weight class (`123M–135M`):** Elephant-1 (`8B` tok, SFT) outperforms `SmolLM2-135M` Base (`2T` tok) by `+24.9 pp` on RULER `@4k` (`63.75%` vs `38.86%`), and extends `128×` farther (`1M` vs `8k`).
+2. **Vs. `LFM2.5-350M` (`2.9×` larger, `28T` tok, also post-trained):** While `LFM2.5-350M` edges slightly ahead on the 4-NIAH subset at `4k` (`91.5%` vs `89.7%`) and `16k` (`90.8%` vs `89.6%`), Elephant-1 outperforms it cleanly on the full `13/13` RULER average (`@4k: 63.75% vs 56.52%`, `@16k: 61.84% vs 51.24%`), on `8-NIAH` (`@4k: +8.5 pp`, `@16k: +15.1 pp`), and on `32k` 4-NIAH (`84.25%` vs `62.92%`).
+3. **Vs. `Qwen3.5-0.8B-Base` (`6.9×` larger, `>36T` tok):** Qwen leads strongly on short reasoning (`@4k: 84.9%`, `@16k: 75.5%`). At `16k`, Elephant-1 statistically ties Qwen on `mk1` (`97%` vs `96%`) and `mk2` (`79%` vs `76%`), beats it clearly on `mk3` (UUID→UUID: `88%` vs `72%`), and stays competitive through `128k` (`86.6%` vs `84.4%`) before extrapolating to `1M`.
+
+### Controlled Test: Isolating Architecture vs. SFT (`SmolLM2-135M` + Exact Same SFT)
+
+A natural critique of comparing an SFT model against base models is: *does Elephant-1's retrieval come from the `1×128` Deep KV-Share architecture, or simply from our synthetic SFT recipe?*
+
+To answer this directly, we trained **`HuggingFaceTB/SmolLM2-135M`** (`134.5M` params, **`2T` pre-training tokens = `250×` Elephant-1**, **`22.5 GiB` KV cache at 1M = `45×` Elephant-1**) with our **exact same SFT recipe** (`3,800 + 600` steps on the identical re-tokenized examples `≤ 8k`, same `Onset 6×` + `Hard-Distractor UL`, same `30%` multi-domain replay, same LR schedule). Training converged cleanly without degrading general language (`6-BM` slightly improved from `50.05% → 50.32%`, WT2 `25.54 → 26.03`):
+
+| Controlled Apples-to-Apples (`N=100` @4k, Exact Same SFT) | **Elephant-1** (`123.5M`, `8B` tok, **`512 B/tok` KV**) | `SmolLM2-135M + Same SFT` (`134.5M`, `2T` tok = `250×`, `22.5 KB/tok` = `45×` KV) | Delta |
+|---|---:|---:|---:|
+| **RULER `@4k` Full 13/13 Total** | **63.75%** | 56.85% | **`+6.90 pp`** |
+| **RULER `@4k` 8-NIAH Avg** | **86.84%** | 76.25% | **`+10.59 pp`** |
+| **RULER `@4k` Non-NIAH (5) Avg** | **26.81%** | 25.82% | **`+0.99 pp`** |
+| ↳ `@4k` `niah_multikey_2` (needle-in-keys) | **90.0%** | 51.0% | **`+39.0 pp`** |
+| ↳ `@4k` `niah_multikey_3` (UUID→UUID) | **96.0%** | 18.0% | **`+78.0 pp`** |
+| ↳ `@4k` `ruler_cwe` (common words) | **49.9%** | 8.2% | **`+41.7 pp`** |
+| ↳ `@4k` `niah_multivalue` / `multiquery` | 64.75% / 51.0% | **81.75% / 70.25%** | `-17.0 / -19.3 pp` |
+| **RULER `@8k` 4-NIAH (`N=50`)** | *(89.6% @ 16k)* | 85.62% (`mk1=78%`) | — |
+| **RULER `@16k` 4-NIAH (`N=25`)** | **89.63%** | **0.00%** *(RoPE collapse >8k)* | **`+89.63 pp`** |
+| **LiquidAI Doc→JSON Short (free, no grammar)** | **63.77% F1** *(12.0% exact)* | 60.13% F1 *(3.2% exact)* | **`+3.64 pp`** |
+| **LiquidAI Doc→JSON `@8k` (free, no grammar)** | **63.06% F1** | 47.25% F1 | **`+15.81 pp`** |
+| **General Language `6-BM` Avg** | 42.42% | **50.32%** | `-7.90 pp` *(250× pretrain)* |
+
+Even with `250×` more pre-training tokens and `45×` more KV cache under identical SFT, `SmolLM2-135M` trails Elephant-1 by `-6.9 pp` overall at `@4k`, `-39 pp` on `mk2`, **`-78 pp` on `mk3` (UUID→UUID)**, and `-15.8 pp` on `8k` Doc→JSON — and collapses to `0.0%` at `16k`. Interestingly, `SmolLM2` with 30 full GQA layers does hold an edge on `multivalue`/`multiquery` at 4k (`81.8%/70.3%` vs `64.8%/51.0%`), highlighting the genuine trade-off between 30 independent KV caches and a single shared `1×128` head, while Elephant-1's wider `128`-dim NoPE `Q-MLP` head excels at high-entropy discriminative key matching and extrapolates smoothly to `1M` tokens. Raw JSON: [`results/baseline_smollm2_135m_same_sft.json`](results/baseline_smollm2_135m_same_sft.json).
 
 ---
 
