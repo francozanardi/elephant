@@ -19,14 +19,14 @@ A 123.5M-parameter hybrid language model where a single shared `1×128` global K
 
 - **512 bytes/token KV cache (`bf16`):** `513.1 MiB` measured at 1,048,576 tokens (`1.65 GB` peak VRAM on CUDA; `1,024 B/tok` in `fp32` on CPU/browser) — `24×–64×` smaller than standard small GQA/hybrid models (`12 GiB` for `Qwen3.5-0.8B` / `LFM2.5-350M`, `22.5 GiB` for `SmolLM2-135M`, `32 GiB` for `Llama-3.2-1B`).
 - **Zero-shot length extrapolation (64k max train → 1M):** `89.7%` at 4k → `88.1%` at 1,048,576 tokens on 4-task official NVIDIA RULER NIAH (`s1=100%`, `s2=95%`, `mk1=95%`, `mv=62.5%`, `N=20`) — no detectable degradation across a 256× context expansion.
-- **Pre-training budget:** 8.0B tokens from scratch (`250×` fewer than `SmolLM2-135M`, `3,500×` fewer than `LFM2.5-350M`, `>4,500×` fewer than `Qwen3.5-0.8B`).
+- **Pre-training budget:** 8.0B tokens from scratch (`250×` fewer than `SmolLM2-135M`, `3,500×` fewer than `LFM2.5-350M`).
 - **Runs locally or in the browser:** Ships with Hugging Face `safetensors` (`235.6 MB`), a single-command PyTorch script (`demo_1m.py`), and ONNX exports (`q8` `168.5 MB` / `fp16` `309.4 MB`) powering a client-side browser demo.
 
 ---
 
 ## Quickstart
 
-### Option 1: Local / Colab GPU (`>= 4 GB` VRAM for 1M tokens in `bf16`)
+### Option 1: Local / Colab, GPU or CPU (`1.65 GB` peak VRAM for 1M tokens in `bf16`)
 ```bash
 pip install -r requirements.txt
 python demo_1m.py --seq-len 1048576 --chunk-size 16384
@@ -99,7 +99,7 @@ All raw evaluation JSONs are committed in [`results/`](results/).
 | **Elephant-1** | 123.5M | 8B *(1×)* | 54.0% | 25.5% | 62.2% | 31.8% | 52.7% | 28.2% | 35.61 | **42.42%** |
 | SmolLM2-135M | 134.5M | 2T *(250×)* | 64.3% | 29.4% | 68.4% | 43.1% | 52.3% | 42.8% | 25.54 | 50.05% |
 | LFM2.5-350M | 354.5M | 28T *(3,500×)* | 60.4% | 34.8% | 65.6% | 43.9% | 54.9% | 27.5% | 1109.1* | 47.84% |
-| Qwen3.5-0.8B-Base | 853.0M | >36T *(>4,500×)* | 70.2% | 40.7% | 71.5% | 54.8% | 60.5% | 51.0% | 21.32 | 58.11% |
+| Qwen3.5-0.8B-Base | 853.0M | — | 70.2% | 40.7% | 71.5% | 54.8% | 60.5% | 51.0% | 21.32 | 58.11% |
 
 *\*`LFM2.5-350M` is instruction-tuned, inflating raw continuation perplexity.*
 

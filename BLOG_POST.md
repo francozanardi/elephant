@@ -72,7 +72,7 @@ Everything was trained from scratch on cloud GPUs (`H100`/`H200`) on a small ind
 
 1. **Multi-domain Pre-training (`8.0B` tokens, WSD schedule):**
    - `2.5B` FineWeb-Edu (`T=1024`) → `0.4B` progressive long-context extension (`PG-19` + long Wikipedia, `T=16k → 64k`) → `2.5B` multi-domain (`FineWeb-Edu`, Wikipedia EN, `Cosmopedia-v2`, `FineMath-4plus`, `UltraChat`) → `2.6B` `DCLM` + code + structured JSON + `16k` cooldown.
-   - For reference: `SmolLM2-135M` trains on `2T` tokens (`250×`), `LFM2.5-350M` on `28T` (`3,500×`), and `Qwen3.5-0.8B` on `>36T` (`>4,500×`).
+   - For reference: `SmolLM2-135M` trains on `2T` tokens (`250×`) and `LFM2.5-350M` on `28T` (`3,500×`); `Qwen3.5-0.8B`'s exact pre-training token count is undisclosed.
 2. **Unified Post-Training SFT (`~150M` tokens, `0%` RULER templates):**
    - Mix of general QA/extractive tasks, synthetic key-value/table/CSV/JSON retrieval, Doc→JSON with schemas, and `30%` pre-training replay to prevent catastrophic forgetting.
    - **Onset Reweighting (`6×`) + Hard-Distractor Unlikelihood (`UL`):** Standard cross-entropy dilutes the gradient on the first answer token across long formatting spans. Upweighting answer-onset tokens `6×` and adding a lightweight unlikelihood penalty on distractor values inside the context sharpened discriminative `Q·K` retrieval. The SFT mix explicitly trained on synthetic high-entropy key retrieval (`hex24`, `SHA`-style hashes, and `SKU` codes), never on the UUID format or RULER prompt templates (though incidental UUIDs can appear in general web/code pre-training data), reaching **`96% @ 4k` and `88% @ 16k`** on `niah_multikey_3` (UUID→UUID among ~250 distractors).
@@ -104,7 +104,7 @@ From 4k to 1,048,576 tokens (256× context expansion, 16× beyond our 64k max tr
 
 ## 4. Official NVIDIA RULER (13/13) vs. 2025/2026 Small Models
 
-Single-needle retrieval is only a partial test of long-context behavior, so we also evaluated the full 13-task official NVIDIA RULER suite alongside `SmolLM2-135M` (2T tok), `LiquidAI/LFM2.5-350M` (28T tok), and `Qwen/Qwen3.5-0.8B-Base` (>36T tok) using the same `lm-eval 0.4.13` harness and identical English prompts.
+Single-needle retrieval is only a partial test of long-context behavior, so we also evaluated the full 13-task official NVIDIA RULER suite alongside `SmolLM2-135M` (2T tok), `LiquidAI/LFM2.5-350M` (28T tok), and `Qwen/Qwen3.5-0.8B-Base` (853M) using the same `lm-eval 0.4.13` harness and identical English prompts.
 
 **Evaluation notes:**
 1. **`Base` vs. `SFT` checkpoints:** `SmolLM2-135M` and `Qwen3.5-0.8B-Base` are base checkpoints (we chose `Qwen3.5-0.8B-Base` rather than chat so raw RULER completion prompts would not trigger `<think>` tags), whereas Elephant-1 and `LFM2.5-350M` underwent post-training SFT. For full transparency, the table also shows our pre-SFT Elephant-1 8B Base: even before SFT, the single shared KV head already retrieves single needles (`96%` `s1 @ 4k`, `80–84%` `s1/s2 @ 16k`), while our 150M-token SFT + Onset/UL lifts full 13-task RULER from `25.65% → 63.75%` (`@4k`) and `21.99% → 61.84%` (`@16k`).
@@ -129,7 +129,7 @@ Single-needle retrieval is only a partial test of long-context behavior, so we a
 **Key takeaways:**
 1. **Same weight class (`123M–135M`):** Elephant-1 (`8B` tok, SFT) outperforms `SmolLM2-135M` Base (`2T` tok) by `+24.9 pp` on RULER `@4k` (`63.75%` vs `38.86%`), and extends `128×` farther (`1M` vs `8k`).
 2. **Vs. `LFM2.5-350M` (`2.9×` larger, `28T` tok, also post-trained):** While `LFM2.5-350M` edges slightly ahead on the 4-NIAH subset at `4k` (`91.5%` vs `89.7%`) and `16k` (`90.8%` vs `89.6%`), Elephant-1 outperforms it cleanly on the full `13/13` RULER average (`@4k: 63.75% vs 56.52%`, `@16k: 61.84% vs 51.24%`), on `8-NIAH` (`@4k: +8.5 pp`, `@16k: +15.1 pp`), and on `32k` 4-NIAH (`84.25%` vs `62.92%`).
-3. **Vs. `Qwen3.5-0.8B-Base` (`6.9×` larger, `>36T` tok):** Qwen leads strongly on short reasoning (`@4k: 84.9%`, `@16k: 75.5%`). At `16k`, Elephant-1 statistically ties Qwen on `mk1` (`97%` vs `96%`) and `mk2` (`79%` vs `76%`), beats it clearly on `mk3` (UUID→UUID: `88%` vs `72%`), and stays competitive through `128k` (`86.6%` vs `84.4%`) before extrapolating to `1M`.
+3. **Vs. `Qwen3.5-0.8B-Base` (`6.9×` larger):** Qwen leads strongly on short reasoning (`@4k: 84.9%`, `@16k: 75.5%`). At `16k`, Elephant-1 statistically ties Qwen on `mk1` (`97%` vs `96%`) and `mk2` (`79%` vs `76%`), beats it clearly on `mk3` (UUID→UUID: `88%` vs `72%`), and stays competitive through `128k` (`86.6%` vs `84.4%`) before extrapolating to `1M`.
 
 ### Controlled Test: Isolating Architecture vs. SFT (`SmolLM2-135M` + Exact Same SFT)
 
@@ -187,12 +187,12 @@ For a complete picture of general language modeling capability, here are the `0-
 | **Elephant-1** | **123.5M** | **8B** *(1×)* | **54.0%** | **25.5%** | **62.2%** | **31.8%** | **52.7%** | **28.2%** | **35.61** | **42.42%** |
 | `SmolLM2-135M` | 134.5M | 2T *(250×)* | 64.3% | 29.4% | 68.4% | 43.1% | 52.3% | 42.8% | 25.54 | 50.05% |
 | `LFM2.5-350M` | 354.5M | 28T *(3,500×)* | 60.4% | 34.8% | 65.6% | 43.9% | 54.9% | 27.5% | 1109.1* | 47.84% |
-| `Qwen3.5-0.8B-Base` | 853.0M | >36T *(>4,500×)* | 70.2% | 40.7% | 71.5% | 54.8% | 60.5% | 51.0% | 21.32 | 58.11% |
+| `Qwen3.5-0.8B-Base` | 853.0M | — | 70.2% | 40.7% | 71.5% | 54.8% | 60.5% | 51.0% | 21.32 | 58.11% |
 
-*\*`LFM2.5-350M` is released as an instruction-tuned checkpoint rather than a base model, which inflates raw continuation perplexity on WikiText-2 and LAMBADA.*
+*\*`LFM2.5-350M` is instruction-tuned, inflating raw continuation perplexity on WikiText-2 and LAMBADA.*
 
 **Current limitations:**
-- At `123.5M` params and `8B` pre-training tokens, Elephant-1 is **not** a general chatbot and is not competitive on world-knowledge or math benchmarks (`MMLU-Pro`, `GPQA`, `GSM8K`) against models trained on `2T–36T` tokens. (Within its compute bracket, it outperforms `GPT-2 124M` and `Pythia-160M` at `37×` fewer tokens, and edges out `SmolLM2-135M` on `WinoGrande`.)
+- At `123.5M` params and `8B` pre-training tokens, Elephant-1 is **not** a general chatbot and is not competitive on world-knowledge or math benchmarks (`MMLU-Pro`, `GPQA`, `GSM8K`) against trillion-token models. (Within its compute bracket, it outperforms `GPT-2 124M` and `Pythia-160M` at `37×` fewer tokens, and edges out `SmolLM2-135M` on `WinoGrande`.)
 - On RULER `Non-NIAH` tasks, multi-hop variable tracking (`ruler_vt = 3.0%`) and long-context extractive QA (`14%–22%`) remain weak; our current experiments do not isolate how much of this gap comes from model size, the `8B` pre-training budget, or the single-head global KV bottleneck.
 
 ---

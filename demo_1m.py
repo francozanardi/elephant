@@ -2,7 +2,7 @@
 """
 Elephant-1 (123.5M) — 1-Command Long-Context Demo (up to 1,048,576 tokens in ~513 MiB KV cache!).
 
-Runs on any CUDA GPU with >= 4 GB VRAM (or Apple MPS / CPU for shorter contexts).
+Runs on CUDA GPU (1.65 GB peak VRAM at 1M tokens in bf16) or CPU / Apple MPS.
 Examples:
   python demo_1m.py --seq-len 65536
   python demo_1m.py --seq-len 1048576 --chunk-size 16384

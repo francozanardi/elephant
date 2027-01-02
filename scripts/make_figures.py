@@ -155,7 +155,7 @@ def main():
     ax.axvline(3.0, color="#0f766e", linestyle=":", linewidth=1.4, alpha=0.85)
     ax.text(3.10, 52.5, "Zero-Shot Extrapolation (>64k train, fixed HyPE β=0.30, L₀=16k)", fontsize=8.0, color="#0f766e", fontweight="bold")
     ax.plot(idx, avg4, marker="o", markersize=8.5, linewidth=2.8, color=C_ELE, label="Elephant-1 (123.5M, 8B tok) — 4-NIAH Avg")
-    ax.plot([0, 1, 2, 3, 4], q_pts_y, marker="^", markersize=8.0, linewidth=2.2, linestyle="-.", color=C_QWEN, label="Qwen3.5-0.8B-Base (853M, >36T tok) — 4-NIAH Avg")
+    ax.plot([0, 1, 2, 3, 4], q_pts_y, marker="^", markersize=8.0, linewidth=2.2, linestyle="-.", color=C_QWEN, label="Qwen3.5-0.8B-Base (853M) — 4-NIAH Avg")
     ax.plot([0, 1, 2], l_pts_y, marker="v", markersize=8.0, linewidth=2.2, linestyle="--", color=C_LFM, label="LFM2.5-350M (354M, 28T tok) — 4-NIAH Avg")
     for xi, yi in zip(idx, avg4):
         dy = -16 if xi in (0, 1, 3) else 9
@@ -209,7 +209,7 @@ def main():
     b1 = ax1.bar(x - 1.5*w, v_vals, w, label="Elephant-1 (123.5M, 8B)", color=C_ELE, edgecolor="#0f172a", lw=0.7)
     b2 = ax1.bar(x - 0.5*w, s_vals, w, label="SmolLM2-135M (2T)", color=C_SMOL, edgecolor="#0f172a", lw=0.7)
     b3 = ax1.bar(x + 0.5*w, l_vals, w, label="LFM2.5-350M (28T)", color=C_LFM, edgecolor="#0f172a", lw=0.7)
-    b4 = ax1.bar(x + 1.5*w, q_vals, w, label="Qwen3.5-0.8B-Base (>36T)", color=C_QWEN, edgecolor="#0f172a", lw=0.7)
+    b4 = ax1.bar(x + 1.5*w, q_vals, w, label="Qwen3.5-0.8B-Base (853M)", color=C_QWEN, edgecolor="#0f172a", lw=0.7)
     for b_idx, bars in enumerate((b1, b2, b3, b4)):
         for c_idx, bar in enumerate(bars):
             h = bar.get_height()
