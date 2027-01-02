@@ -103,6 +103,33 @@ All raw evaluation JSONs are committed in [`results/`](results/).
 
 *\*`LFM2.5-350M` is instruction-tuned, inflating raw continuation perplexity.*
 
+### 4. Controlled Pre-SFT Architecture Ablations (`500M` & `2.5B` Tokens, Iso-Parameter `~123.5M`)
+
+To evaluate the `1×128` Deep KV-Share mechanism independently of SFT and pre-training scale, we also trained **rescaled `12L / ~123.5M` architectural re-implementations** of competing hybrid/GQA designs from scratch on identical FineWeb-Edu tokens (`T_train = 1024`, zero SFT):
+
+**A. Transferring Deep KV-Share onto rescaled hybrid backbones (`500M` tokens):** replacing the `GQA` global layers (`2,304 B/tok`) of rescaled `LFM3-12L` (`LIV` conv + `GQA`) and `Qwen3.5-12L` (`GatedDeltaNet` + `GQA`, 3:1) with a single shared `1×128` NoPE + `Q-MLP` bus (`512 B/tok`, `4.5×` smaller KV) improved every measured language and retrieval metric on both backbones:
+
+| Rescaled `12L / ~123.5M` Architecture (`500M` tok, pre-SFT) | KV / tok | FW-Edu Val PPL ↓ | WT2 PPL ↓ | LAMBADA PPL ↓ | HellaSwag (500) ↑ | Internal NIAH `@1k` Direct / Clausal *(N=30)* ↑ |
+|---|---:|---:|---:|---:|---:|---:|
+| `LFM3-12L` *(rescaled hybrid)* | 2,304 B | 31.05 | 49.98 | 147.00 | 33.0% | 46.7% / 23.3% |
+| `LFM3-12L + Deep KV-Share` | **512 B** (`4.5×↓`) | **30.76** | **49.31** | **122.65** | **33.2%** | **96.7% / 90.0%** |
+| `Qwen3.5-12L` *(rescaled GDN+GQA)* | 2,304 B | 30.85 | 51.24 | —* | 33.8% | 36.7% / 0.0% |
+| `Qwen3.5-12L + Deep KV-Share` | **512 B** (`4.5×↓`) | **30.60** | **48.58** | **127.92** | **35.4%** | **93.3% / 40.0%** |
+| `Elephant-1` *(ref @ 500M)* | **512 B** | 30.87 | **48.13** | **119.56** | 34.0% | **96.7%** / 86.7% |
+
+*\*Full 5,153-sample LAMBADA was not evaluated on `Qwen3.5-12L` (`500`-sample subset: `129.7` PPL). `Internal NIAH @1k` is a `30`-trial in-context passcode probe, separate from official NVIDIA RULER.*
+
+**B. Iso-token scaling at `2.5B` tokens (`lm-eval 0.4.13` + official NVIDIA RULER 4-NIAH, `N=100`, `1k → 16k` zero-shot):**
+
+| Rescaled `12L / ~123.5M` Architecture (`2.5B` tok, pre-SFT) | KV / tok | WT2 PPL ↓ | LAMBADA PPL ↓ | 6-BM Avg ↑ | RULER `@1k` | RULER `@4k` *(+HyPE)* | RULER `@16k` (`16×`) *(+HyPE)* |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `Llama-GQA4` *(RoPE)* | 9,216 B (`18×`) | 50.88 | 187.7 | 40.42% | 34.44% | 0.00% | 0.00% |
+| `LFM3-12L` *(RoPE)* | 2,304 B (`4.5×`) | 48.18 | 147.8 | **40.80%** | 45.00% | 3.50% | 0.00% |
+| `MUSE-12L` *(NoPE)* | 1,536 B (`3×`) | 48.43 | 158.5 | 40.62% | 54.69% | 35.31% *(54.4%)* | 9.50% *(28.6%)* |
+| **`Elephant-1` (`K=128`, NoPE)** | **512 B (`1×`)** | **47.63** | **135.2** | 40.58% | **55.12%** | **43.56%** *(51.1%)* | **12.50%** *(**42.4%**)* |
+
+*Raw JSON: [`results/controlled_2_5b_lmeval_ruler.json`](results/controlled_2_5b_lmeval_ruler.json) (also includes the `384 B/tok` `K=64` ablation: `40.93%` 6-BM, `7.1%` RULER `@16k`, showing `K=128` is needed to preserve retrieval).*
+
 ---
 
 ## Repository Layout
